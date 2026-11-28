@@ -1,0 +1,22 @@
+# apple-review — xDev Agent Skill
+
+Version 1.0.0 · research baseline 2026-11-28. Independent, evidence-driven Apple review readiness and rejection remediation skill. Compatible with agents implementing the [Agent Skills format](https://agentskills.io/specification); installation/discovery depends on host. Written in English to maximize portability, output follows user language.
+
+## Install
+Copy this entire `apple-review/` directory into your agent's supported skill directory (for example `.agents/skills/` in a compatible Codex project, or `.claude/skills/` in Claude Code). Consult host docs. No external dependencies for scanner (Python 3.9+). No automatic deployment or account access.
+
+Example invocation: `Use apple-review to audit this iOS/Flutter project for its first public App Store release. Inspect code read-only, verify current Apple requirements, list evidence gaps and produce a prioritized release report.`
+
+Rejection invocation: `Use apple-review to investigate these 4.2/4.3 rejection messages. Compare real competitor workflows, assess the actual release build, propose minimal compliant fixes and draft an English reply. Do not submit anything.`
+
+Optional scanner: `python3 scripts/preflight.py /path/to/project --output /tmp/apple-review.json` from the skill directory. Review every candidate hit manually. Use `--help` for options. Run `python3 -m unittest discover -s scripts -p 'test_*.py'` for scanner tests. Evaluation cases are prompts with expectations, not measured agent results.
+
+## Structure
+- SKILL.md: activation and workflow
+- references/: current-source registry, product/design, guideline risks, release, rejection
+- assets/: audit, reply and submission templates
+- scripts/: local read-only candidate scanner and tests
+- evals/: behavior regression scenarios
+
+## Limits
+Not legal advice or Apple approval. Cannot prove runtime behavior or ASC state from static files. Refresh Apple rules on every audit. No real project or App Store submission was tested by this package.

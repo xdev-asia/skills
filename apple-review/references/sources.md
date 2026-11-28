@@ -1,0 +1,34 @@
+# Official source registry
+
+Baseline research: 2026-11-28. Links below are authoritative starting points, not frozen policy. Reopen the relevant pages at execution time, record exact section, effective date, applicability and date checked. If pages conflict (e.g. screenshot scope or rollout dates), consult the specific reference and live App Store Connect requirements; report the ambiguity rather than guessing. Only directly observed sources support a verified claim.
+
+## Core policy and recent changes (checked 2026-11-28)
+- [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/): sections 1–5, Before You Submit, After You Submit.
+- [October 16, 2026 guideline update](https://developer.apple.com/news/?id=92th7e5i): updated 1.2 moderation scope; 2.3.14 creative assets; 2.5.19 undisclosed features.
+- [Earlier privacy clarification](https://developer.apple.com/news/?id=ey6d8onl): 5.1.2(i) third-party AI sharing and consent.
+- [Upcoming requirements](https://developer.apple.com/news/upcoming-requirements/), [Submitting](https://developer.apple.com/app-store/submitting/), [ASC release notes](https://developer.apple.com/help/app-store-connect/release-notes/): live requirements and announced changes.
+- [Age rating update](https://developer.apple.com/news/?id=yxkh08us), [age rating definitions](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions).
+- [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications), [iPhone Duo announcement](https://developer.apple.com/news/?id=kkphp5qo).
+- [SDK 27 launch screen requirement](https://developer.apple.com/documentation/technotes/tn3208-preparing-your-apps-launch-screen-to-meet-app-store-requirements).
+
+## Review operations (checked 2026-11-28)
+- [Review overview](https://developer.apple.com/app-store/review/), [Review Help](https://developer.apple.com/help/app-review/).
+- [Complete review information](https://developer.apple.com/help/app-review/before-submitting-for-review/complete-review/), [submit an app](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app).
+- [Review status](https://developer.apple.com/help/app-review/after-submitting-for-review/review-status/), [contact reviewer](https://developer.apple.com/help/app-review/after-submitting-for-review/contact-app-review/), [appointment](https://developer.apple.com/help/app-review/before-submitting-for-review/app-review-appointment/), [appeal](https://developer.apple.com/help/app-review/after-submitting-for-review/appeal-to-the-app-review-board), [expedite](https://developer.apple.com/help/app-review/after-submitting-for-review/request-expedited-review).
+
+## Privacy (checked 2026-11-28)
+- [App Privacy Details](https://developer.apple.com/app-store/app-privacy-details/), [User Privacy and Data Use](https://developer.apple.com/app-store/user-privacy-and-data-use/).
+- [SDK requirements](https://developer.apple.com/support/third-party-SDK-requirements/), [privacy manifest](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files), [required reason API](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api), [account deletion](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion/).
+
+## Distribution (checked 2026-11-28)
+- [TestFlight overview](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/), [internal testers](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/).
+- [Distribution methods](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/set-distribution-methods), [unlisted](https://developer.apple.com/support/unlisted-app-distribution/), [enterprise](https://developer.apple.com/programs/enterprise/).
+- [Xcode distribution](https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases).
+
+## Additional references to consult as applicable (not independently rechecked in this baseline)
+- [HIG](https://developer.apple.com/design/human-interface-guidelines/), [design resources](https://developer.apple.com/design/resources/), [fonts](https://developer.apple.com/fonts/), [SF Symbols](https://developer.apple.com/sf-symbols/), [marketing assets](https://developer.apple.com/app-store/marketing/guidelines/).
+- [StoreKit](https://developer.apple.com/documentation/storekit/), [Apple Intelligence Foundation Models](https://developer.apple.com/documentation/foundationmodels/), [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi/), [Xcode Cloud](https://developer.apple.com/xcode-cloud/).
+- [Fastlane](https://docs.fastlane.tools/), [Firebase distribution](https://firebase.google.com/docs/app-distribution), [Agent Skills format](https://agentskills.io/specification) (format checked).
+
+## Workshop provenance
+App Development with Swift (VN), Class 9–10, 2026-11-28, user-supplied slides and transcript. Product discovery, first principles, prioritization, sketches, HIG, prototype, usability testing, MVP completeness, differentiation, distribution routes, signing, environment separation and Fastlane/Xcode Cloud inform the workflow. Workshop anecdotes, time estimates and examples are not policy; live Apple documentation takes precedence. No private workshop recording or client details included.

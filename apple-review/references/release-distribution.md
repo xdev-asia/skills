@@ -1,0 +1,24 @@
+# Release and distribution
+
+## Choose a legitimate channel
+
+- Public App Store: general audience, production review.
+- Custom Apps/private: designated organizations via Apple Business/School Manager, App Review still applies. Check organization eligibility and deployment method.
+- Unlisted: limited audience with valid reason, App Review and separate approval; anyone with link can download, so enforce authentication and authorization in app/backend. Switching between public/private after approval generally needs a new record; public-to-unlisted is an exception via request. Not a rejection workaround.
+- Enterprise: qualifying organization's employee-only use, distinct program; do not distribute to public or external customers.
+- TestFlight: beta, up to 100 eligible internal and 10,000 external testers, 90-day build life at baseline; external first build requires beta review, subsequent builds may need review; Internal Only builds cannot be promoted externally or to store. Ad Hoc: registered devices/UDIDs, correct profile, verify annual limits with Apple. Firebase Ad Hoc distribution does not bypass signing or device enrollment.
+- Regional alternative distribution / notarization: assess current territorial eligibility and separate policies; not equivalent to App Store review.
+
+## Dated technical baseline (2026-11-28)
+
+- Since 2026-04-28, relevant uploads require Xcode 26+ and applicable SDK 26+. Since 2026-09-09, iOS/iPadOS deployment target must be at least iOS 13. Starting April 2027, Apple announces SDK 27+ and deployment target iOS 15+ for iOS/iPadOS. Confirm platform-specific SDK table and date on submission day; build SDK and deployment target differ.
+- SDK 27 launch-screen validation: consult TN3208 and check compiled Info.plist, not just UI code. Verify accepted Xcode versions in release notes; beta SDK acceptance for TestFlight is not necessarily production acceptance.
+- Age rating: ASC November 19 release notes introduce Shared Location and Dating and Relationships descriptors; updates/questionnaire changes require declarations and all apps by 2027-01-12. Announcement has a different rollout date; check current console. Verify territory-specific ratings, permits and App Compliance page (including mainland China AI/security declarations when applicable).
+- Screenshots: live reference at baseline requires medium Dynamic Island iPhone and 13-inch iPad if supported; no alpha, 1–10 screenshots per required set. iPhone Duo screenshots announced for April 2027 (specific screenshot reference mentions SDK 27.1+; broader announcement says submissions generally); recheck exact scope before submission. Do not hard-code old screenshot sizes into validation. Validate localizations and real candidate UI. Creative assets have separate rules.
+- Check upcoming ODR/Background Assets changes if relevant; review current export compliance, encryption declarations, agreements, tax/banking, rights and storefront-specific trader/legal information.
+
+## Signing and CI
+
+Identify target, Team, bundle ID, version/build, entitlements, certificates and profile. Certificate authenticates signer; provisioning and entitlements govern permissions, while Info.plist and runtime prompts govern privacy. Separate DEV/UAT/PROD identifiers where needed, not duplicate public listings. Test production configuration without real personal data. Ensure App Store signed release archive, correct environment, no debug credentials, no private API, release build on supported real devices; validate archive and upload. Inspect actual signed entitlements and plist using Xcode/codesign on macOS. Check iOS minimum target, device families, orientation and fallback for unsupported APIs/model hardware. Flutter: review flavors, Runner config, Podfile/lockfiles, plugin manifests and native archive; React Native: iOS target, pods, JS bundle and native dependencies. Swift: project settings, packages, Info.plist, entitlements and archive. No framework is inherently compliant.
+
+Xcode Cloud for Apple-centric managed CI; Fastlane for flexible automation including cross-platform pipelines, with macOS runner and Xcode for iOS. CI steps: test → build/archive → validate/sign → upload → processing → beta → human review gate → submit → approved release. Separate production credentials and protect branches/secrets; ASC API .p8 auth is not signing certificate. Never commit secrets. Use least-privilege keys, temporary keychains, protected variables and artifact retention. TestFlight upload does not automatically mean submission; verify build processing, export compliance and selected build. Use manual release if needed. No fixed review SLA; budget rework.
