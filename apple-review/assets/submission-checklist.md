@@ -7,9 +7,11 @@ Mark PASS only with evidence; FAIL, UNKNOWN or N/A with reason otherwise.
 - [ ] Real device fresh install, update, main workflow, permissions denied, network failure/IPv6, accessibility, orientations and fallback tested as applicable.
 - [ ] No placeholder, broken flow, hidden feature, debug credential, inaccessible backend or undisclosed remote config.
 - [ ] Login/guest mode/4.8 and in-app account deletion tested where applicable.
+- [ ] Sign-up requires only data the core function needs (5.1.1(v)); optional identifiers (for example a phone number when email sign-in exists) are optional in the client and accepted as missing by the backend.
 - [ ] Data inventory, privacy policy, App Privacy disclosures, manifests, required reasons, SDK signatures, ATT and AI sharing consent match actual behavior.
 - [ ] UGC safeguards, child safety, medical/financial/other regulated features and permissions verified as applicable.
 - [ ] IAP/subscription/payments by territory, restore and disclosures tested with appropriate sandbox.
+- [ ] Each promoted In-App Purchase has its own promotional image that is not the app icon (2.3.2); each product's review screenshot shows the purchase screen of the submitted build; first-time products are attached to the version's submission.
 - [ ] Metadata matches actual build: category, age rating, description, What's New, rights, screenshots, preview, creative assets, support and privacy URLs.
 - [ ] ASC compliance questions, encryption/export, agreements, pricing, territories and distribution checked.
 - [ ] Dedicated reviewer access, sample data/QR, hardware video when needed and precise review notes prepared privately.
