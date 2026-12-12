@@ -9,7 +9,7 @@ Use live [guidelines](https://developer.apple.com/app-store/review/guidelines/) 
 | Medical | 1.4, 5.1.3 | Intended use, validated methods, regulatory status per territory, appropriate entity, accuracy and clinical safety; encourage professional advice where applicable. No fabricated clearance. |
 | Completeness | 2.1 | Core flow end-to-end, active backend, valid demo access, sample hardware/QR/video, no placeholders, broken links or crashes; IAP available for review. |
 | Beta vs production | 2.2 | Beta builds in TestFlight, not a nonfunctional public shell. |
-| Metadata | 2.3 | App name, category, keywords, description, screenshots/previews and What's New match actual functionality and IP rights; age rating honest. Distinguish actual screenshots from creative assets (2.3.14). |
+| Metadata | 2.3 | App name, category, keywords, description, screenshots/previews and What's New match actual functionality and IP rights; age rating honest. Distinguish actual screenshots from creative assets (2.3.14). In-App Purchase promotional images (2.3.2): each promoted product needs its own image that represents that product; reusing the app icon or one image for several products was rejected (observed 2026-12). If a product will not be promoted, deleting its promotional image is the alternative Apple offered. |
 | Hardware & compatibility | 2.4 | Supported platforms, device features, energy/background use and adaptive layouts. |
 | Software | 2.5 | Public APIs, execution restrictions, legitimate background modes, IPv6, permission/recording indications; no hidden or undocumented functionality (2.5.19). |
 | Payments | 3.1 | Classify digital vs physical goods, reader/enterprise cases, subscriptions, storefront-specific alternatives and entitlements. Test purchase/cancel/restore, price and renewal disclosures; do not apply one region's exception globally. |
@@ -18,6 +18,7 @@ Use live [guidelines](https://developer.apple.com/app-store/review/guidelines/) 
 | Design/extensions | 4.4–4.7 | Extensions, Apple services, alternative code/content rules as applicable; check platform-specific clauses. |
 | Authentication | 4.8, 5.1.1 | If third-party/social login used for primary account, verify equivalent privacy-preserving login option and explicit exceptions under current 4.8; avoid unnecessary login. |
 | Privacy | 5.1 | Data minimization, policy, consent, retention, deletion, tracking and permission purpose strings; SDK disclosures consistent with behavior. |
+| Registration fields | 5.1.1(v) | List every field the sign-up form makes required and justify each against the core function. If sign-in accepts an email, a required phone number was rejected (observed 2026-12: "Phone number is forced during registration, specifically when users choose to log in with email address"). Check the verification channel too: when the only OTP channel is SMS or a messaging app tied to the phone number, making the field optional needs a backend path (for example email verification); confirm the backend accepts sign-up without the field before changing the client. |
 | IP | 5.2 | Licenses for content, branding, media and AI outputs, third-party permissions, legitimate publisher. |
 | Other legal | 5.3–5.6 | Gambling, VPN/MDM, developer conduct and storefront-specific obligations; no review manipulation. |
 

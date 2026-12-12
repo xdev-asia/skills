@@ -3,7 +3,7 @@ name: apple-review
 description: Audit Apple-platform apps for App Store review readiness, diagnose App Review and TestFlight rejections, prepare compliant metadata and reviewer responses, and plan signing, distribution and release gates. Use for iOS, iPadOS, macOS, SwiftUI, UIKit, Flutter, React Native or hybrid apps; especially guideline 2.1, 4.2, 4.3, privacy, payments, AI, medical, UGC, or submission preparation. Cite current Apple rules and require concrete evidence rather than promising approval.
 metadata:
   author: xdev-asia
-  version: "1.0.0"
+  version: "1.1.0"
   baseline-date: "2026-11-28"
 ---
 
