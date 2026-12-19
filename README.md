@@ -5,5 +5,6 @@ Reusable agent skills for software engineering and product delivery.
 ## Skills
 - [apple-review](apple-review/SKILL.md) — evidence-based Apple App Store review readiness, rejection remediation, and release preparation.
 - [adaptive-layout-tablet-foldable](adaptive-layout-tablet-foldable/SKILL.md) — adaptive layouts for iPad, Android tablets and foldables (iPhone Duo, Android foldables), with React Native recipes, platform checklists and a test matrix.
+- [integrations-ux](integrations-ux/SKILL.md) — design and audit the Integrations area of B2B/AI consoles (model providers, tools/MCP, data sources, bots, webhooks, extensions): one canonical page shape, sourced rule catalogue, per-type templates, copy vocabulary.
 
 Independent community guidance; not affiliated with or endorsed by Apple, Google or Meta. Current official platform requirements control. Do not publish real credentials, customer information, or review correspondence in this repository.
