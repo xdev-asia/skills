@@ -1,4 +1,6 @@
 # Changelog
+## 1.2.0 — 2026-12-20
+Adds 4.3(b) saturated-category lessons observed on one storefront in November–December 2026: recent approvals in a saturated category and how to list them with the iTunes Search API, the single distinguishing hook seen in approved apps, stricter scrutiny after earlier rejections, and how to reintroduce features cut after a 4.3(b) rejection. Adds a 5.1.1(v) note: sign-up hidden entirely was accepted, and limits for an interim client workaround when the backend cannot accept a missing field. Adds a checklist item and evaluation cases E18–E19. App Review Guidelines 4.3 text not re-read verbatim for this change; baseline date unchanged.
 ## 1.1.0 — 2026-12-12
 Adds two rejection lessons observed on a React Native app in December 2026: 5.1.1(v) for a phone number required at sign-up when email sign-in exists, and 2.3.2 for In-App Purchase promotional images that reused the app icon. Adds the matching risk-matrix rows, playbook steps, checklist items and evaluation cases E16–E17. Official sources were not re-checked for this change; baseline date unchanged.
 ## 1.0.0 — 2026-11-28

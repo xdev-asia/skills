@@ -3,6 +3,7 @@
 Mark PASS only with evidence; FAIL, UNKNOWN or N/A with reason otherwise.
 - [ ] Official guidelines, upcoming requirements, platform SDK, ASC release notes and territory rules checked today.
 - [ ] Audience, meaningful core workflows and product utility validated; differentiation evidence if saturated category.
+- [ ] Saturated category (4.3(b)): recent approvals on the target storefront listed with their one distinguishing hook; our hook stated in one sentence and visible in the first screens; App Review asked before reintroducing a feature that was cut after a 4.3(b) rejection.
 - [ ] Production release archive/version/build/commit verified; supported OS/device families, launch screen, signing and entitlements validated.
 - [ ] Real device fresh install, update, main workflow, permissions denied, network failure/IPv6, accessibility, orientations and fallback tested as applicable.
 - [ ] No placeholder, broken flow, hidden feature, debug credential, inaccessible backend or undisclosed remote config.
