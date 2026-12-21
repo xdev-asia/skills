@@ -1,6 +1,6 @@
 # apple-review — xDev Agent Skill
 
-Version 1.2.0 · research baseline 2026-11-28. Independent, evidence-driven Apple review readiness and rejection remediation skill. Compatible with agents implementing the [Agent Skills format](https://agentskills.io/specification); installation/discovery depends on host. Written in English to maximize portability, output follows user language.
+Version 1.3.0 · research baseline 2026-11-28. Independent, evidence-driven Apple review readiness and rejection remediation skill. Compatible with agents implementing the [Agent Skills format](https://agentskills.io/specification); installation/discovery depends on host. Written in English to maximize portability, output follows user language.
 
 ## Install
 Copy this entire `apple-review/` directory into your agent's supported skill directory (for example `.agents/skills/` in a compatible Codex project, or `.claude/skills/` in Claude Code). Consult host docs. No external dependencies for scanner (Python 3.9+). No automatic deployment or account access.
