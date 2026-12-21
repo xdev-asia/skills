@@ -12,7 +12,7 @@ Use live [guidelines](https://developer.apple.com/app-store/review/guidelines/) 
 | Metadata | 2.3 | App name, category, keywords, description, screenshots/previews and What's New match actual functionality and IP rights; age rating honest. Distinguish actual screenshots from creative assets (2.3.14). In-App Purchase promotional images (2.3.2): each promoted product needs its own image that represents that product; reusing the app icon or one image for several products was rejected (observed 2026-12). If a product will not be promoted, deleting its promotional image is the alternative Apple offered. |
 | Hardware & compatibility | 2.4 | Supported platforms, device features, energy/background use and adaptive layouts. |
 | Software | 2.5 | Public APIs, execution restrictions, legitimate background modes, IPv6, permission/recording indications; no hidden or undocumented functionality (2.5.19). |
-| Payments | 3.1 | Classify digital vs physical goods, reader/enterprise cases, subscriptions, storefront-specific alternatives and entitlements. Test purchase/cancel/restore, price and renewal disclosures; do not apply one region's exception globally. |
+| Payments | 3.1 | Classify digital vs physical goods, reader/enterprise cases, subscriptions, storefront-specific alternatives and entitlements. Test purchase/cancel/restore, price and renewal disclosures; do not apply one region's exception globally. Before linking to a website for a physical service (3.1.3(e)), check which payment methods that page accepts (see "Linking to the company website"). |
 | Other business | 3.2 | Business model legality; financial apps verify licensing, issuer and jurisdiction. |
 | Originality | 4.1, 4.2, 4.3 | Distinct value and rights, no clone, no thin web wrapper without adequate value, no duplicate bundle IDs for same app or saturation evasion. |
 | Design/extensions | 4.4–4.7 | Extensions, Apple services, alternative code/content rules as applicable; check platform-specific clauses. |
@@ -27,6 +27,26 @@ Use live [guidelines](https://developer.apple.com/app-store/review/guidelines/) 
 For each data field document source, purpose, destination, whether linked to identity, retention, deletion, processor, tracking, explicit consent and disclosure. Cover analytics, ads, crash logs, AI prompts/files/outputs and model training retention. Identify on-device versus cloud path, including fallback and telemetry. If personal data is shared with third-party AI, verify specific disclosure and explicit opt-in before transfer (5.1.2(i)); a generic privacy policy alone is insufficient. Test refusal and revocation; do not silently switch to cloud. For on-device AI check device/model availability and a truthful fallback. Do not claim no collection from local inference alone; SDKs and logs may collect data.
 
 Check privacy policy in app and store; App Privacy answers including SDKs; applicable PrivacyInfo.xcprivacy declarations; actual approved reasons for required-reason API calls; listed SDK manifests and signatures where required. Inspect the shipped bundle, not just repository files. ATT only when Apple's definition of tracking applies; verify no tracking before authorization and no fingerprinting. If account creation exists, provide in-app deletion initiation, handle subscriptions and any lawful retention transparently; exceptions for regulated apps need evidence. Test permission denial and deletion with synthetic account; never use real patient data in review notes.
+
+## On-device AI explainer or chat feature (HIG Generative AI)
+
+The HIG Generative AI page has a change-log entry dated June 8, 2026: "Added guidance for letting people refine results and providing feedback during content generation". For any on-device explainer, summary or chat feature, verify in the UI (not only in source):
+- Text is labeled as machine-written where it appears; nothing implies a human wrote it. [Inference] A product rule not to show the word "AI" is acceptable as long as the UI states that the text is machine-written on the device.
+- A notice that output "may contain errors".
+- Curated suggested questions ("predefined example inputs") instead of only an empty text box.
+- Retry next to each result.
+- Failure text that describes "what happened in plain language" and offers "a clear next step"; when a request is blocked, coach the person and give example requests.
+- Specific progress text ("Summarizing key themes from your notes"), not "Processing…".
+- A voluntary way to report a result or give feedback. Guideline 1.2 treats AI content creation as user-generated content, so a report path is needed.
+- A non-AI fallback when the model is unavailable: Foundation Models "requires a compatible device with Apple Intelligence turned on".
+
+Observed 2026-12 with Apple's on-device Foundation Models:
+- The model sometimes returns Markdown (for example "**Section:**"). Strip it, or ask for plain text, before showing it in a plain `Text` view. Seen on an iOS 27.2 simulator.
+- On an iOS 26.5 simulator on the same Mac the model reported available but every request failed. [Inference] Record AI demo videos on the newer simulator runtime or on a real device.
+
+## Linking to the company website from the app
+
+Before adding a button that opens the website, open that page and list every payment method it accepts. Observed 2026-12: an app wanted a button to the company website to register for an in-person class (a physical service, which 3.1.3(e) allows outside In-App Purchase). The website checkout also accepted the app's in-app coins as payment and had an "app mode" coin checkout. [Inference] Linking out to a page where users spend currency bought with In-App Purchase, or that mixes digital currency with external payment, risks 3.1.1 / 3.1.3 problems in review. The team removed the button until the website stops taking coins for those orders. Re-read 3.1.1 and 3.1.3(e) before shipping such a link.
 
 ## Medical and sensitive categories
 
