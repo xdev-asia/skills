@@ -27,7 +27,7 @@ Baseline research: 2026-11-28. Links below are authoritative starting points, no
 
 ## Additional references to consult as applicable (not independently rechecked in this baseline)
 - [HIG](https://developer.apple.com/design/human-interface-guidelines/), [design resources](https://developer.apple.com/design/resources/), [fonts](https://developer.apple.com/fonts/), [SF Symbols](https://developer.apple.com/sf-symbols/), [marketing assets](https://developer.apple.com/app-store/marketing/guidelines/).
-- [HIG: Generative AI](https://developer.apple.com/design/human-interface-guidelines/generative-ai) (change log entry June 8, 2026; wording cited in the risk matrix as read on 2026-12-21).
+- [HIG: Generative AI](https://developer.apple.com/design/human-interface-guidelines/generative-ai) (change log entry June 8, 2026; re-read before relying on the wording).
 - [StoreKit](https://developer.apple.com/documentation/storekit/), [Apple Intelligence Foundation Models](https://developer.apple.com/documentation/foundationmodels/), [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi/), [Xcode Cloud](https://developer.apple.com/xcode-cloud/).
 - [Fastlane](https://docs.fastlane.tools/), [Firebase distribution](https://firebase.google.com/docs/app-distribution), [Agent Skills format](https://agentskills.io/specification) (format checked).
 
