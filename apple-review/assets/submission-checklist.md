@@ -11,6 +11,9 @@ Mark PASS only with evidence; FAIL, UNKNOWN or N/A with reason otherwise.
 - [ ] Login/guest mode/4.8 and in-app account deletion tested where applicable.
 - [ ] Sign-up requires only data the core function needs (5.1.1(v)); optional identifiers (for example a phone number when email sign-in exists) are optional in the client and accepted as missing by the backend.
 - [ ] Data inventory, privacy policy, App Privacy disclosures, manifests, required reasons, SDK signatures, ATT and AI sharing consent match actual behavior.
+- [ ] Open the exact privacy policy URL entered in App Store Connect in a browser (it may be rendered by script, so do not rely on the raw HTML) and compare it with the policy inside the app: same version, same fields, no leftover ad tracking, location or social sign-in claims. (5.1.1(i))
+- [ ] After changing the sign-up form, reread every legal text linked from that form. A policy that still says a field "is required" contradicts the form. (5.1.1(i), 5.1.1(v))
+- [ ] After any metadata upload script, read back demo account flag, review attachments, phased release and screenshot sets: the script can reset them.
 - [ ] UGC safeguards, child safety, medical/financial/other regulated features and permissions verified as applicable.
 - [ ] IAP/subscription/payments by territory, restore and disclosures tested with appropriate sandbox.
 - [ ] Each promoted In-App Purchase has its own promotional image that is not the app icon (2.3.2); each product's review screenshot shows the purchase screen of the submitted build; first-time products are attached to the version's submission.
