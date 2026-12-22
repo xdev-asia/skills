@@ -6,6 +6,7 @@ Mark PASS only with evidence; FAIL, UNKNOWN or N/A with reason otherwise.
 - [ ] Saturated category (4.3(b)): recent approvals on the target storefront listed with their one distinguishing hook; our hook stated in one sentence and visible in the first screens; App Review asked before reintroducing a feature that was cut after a 4.3(b) rejection.
 - [ ] Production release archive/version/build/commit verified; supported OS/device families, launch screen, signing and entitlements validated.
 - [ ] Real device fresh install, update, main workflow, permissions denied, network failure/IPv6, accessibility, orientations and fallback tested as applicable.
+- [ ] iPhone Duo: fresh install walked closed and open; no control under the camera/clock strip on the right edge, sheets included; fold and unfold on every tab leaves nothing shifted or cut off.
 - [ ] No placeholder, broken flow, hidden feature, debug credential, inaccessible backend or undisclosed remote config.
 - [ ] Login/guest mode/4.8 and in-app account deletion tested where applicable.
 - [ ] Sign-up requires only data the core function needs (5.1.1(v)); optional identifiers (for example a phone number when email sign-in exists) are optional in the client and accepted as missing by the backend.
