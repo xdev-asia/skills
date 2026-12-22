@@ -8,6 +8,7 @@ Mark PASS only with evidence; FAIL, UNKNOWN or N/A with reason otherwise.
 - [ ] Real device fresh install, update, main workflow, permissions denied, network failure/IPv6, accessibility, orientations and fallback tested as applicable.
 - [ ] iPhone Duo: fresh install walked closed and open; no control under the camera/clock strip on the right edge, sheets included; fold and unfold on every tab leaves nothing shifted or cut off.
 - [ ] No placeholder, broken flow, hidden feature, debug credential, inaccessible backend or undisclosed remote config.
+- [ ] Every API host the app calls was tested from outside the home network and country, from a data-centre address too, with the app's User-Agent and a real API path. A CDN or bot filter can answer 403 with a challenge page that an app cannot pass, while static files, `/.well-known/` and calls from home still work. (2.1(a))
 - [ ] Login/guest mode/4.8 and in-app account deletion tested where applicable.
 - [ ] Sign-up requires only data the core function needs (5.1.1(v)); optional identifiers (for example a phone number when email sign-in exists) are optional in the client and accepted as missing by the backend.
 - [ ] Data inventory, privacy policy, App Privacy disclosures, manifests, required reasons, SDK signatures, ATT and AI sharing consent match actual behavior.
