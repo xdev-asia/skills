@@ -14,6 +14,7 @@ Mark PASS only with evidence; FAIL, UNKNOWN or N/A with reason otherwise.
 - [ ] Open the exact privacy policy URL entered in App Store Connect in a browser (it may be rendered by script, so do not rely on the raw HTML) and compare it with the policy inside the app: same version, same fields, no leftover ad tracking, location or social sign-in claims. (5.1.1(i))
 - [ ] After changing the sign-up form, reread every legal text linked from that form. A policy that still says a field "is required" contradicts the form. (5.1.1(i), 5.1.1(v))
 - [ ] After any metadata upload script, read back demo account flag, review attachments, phased release and screenshot sets: the script can reset them.
+- [ ] An AI assistant in an app with a flagged category was asked for that category's reading with the production model, and it declined or pointed to a human expert; the notes say so. (4.3(b), 2.3.1(a), 2.5.19)
 - [ ] When a build brings back something an earlier message to App Review promised to remove, the notes and any letter name every returned screen, not only the main ones. (2.3.1(a), 4.3(b))
 - [ ] Data rights are written as they work: "download in tab X, deleted with the account" when there is no separate delete button. A tool that starts sending data (for example a compass reading) has its "stays on the device" policy line corrected. (5.1.1(i), 5.1.1(v))
 - [ ] The Release bundle (not the debug build) was browsed as a guest: no test badge, no test host for sign-in or payments, sign-in prompts work. (2.1(a), 2.2)
