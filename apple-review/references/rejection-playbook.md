@@ -10,3 +10,5 @@
 7. Draft response in English with issue-by-issue evidence, build, review navigation and sanitized attachments. Human verifies and sends. Maintain a private rejection log; no personal correspondence or credentials in public repository.
 
 If waiting for review, consult live status and check requests for information; distinguish Waiting for Review, In Review, rejected, developer action and processing. Do not infer internal reasons or assign deadlines. Provide status as observed and dates, with next action.
+
+AI coach / reintroduced feature: if a letter to App Review promised to remove a feature and a later build brings it back, the review notes must name that letter and explain why (2.3.1(b)); otherwise treat it as undisclosed. See the AI coach section of the risk matrix.
