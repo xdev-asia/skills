@@ -12,9 +12,15 @@ Baseline research: 2026-11-28. Links below are authoritative starting points, no
 - [SDK 27 launch screen requirement](https://developer.apple.com/documentation/technotes/tn3208-preparing-your-apps-launch-screen-to-meet-app-store-requirements).
 
 ## Review operations (checked 2026-11-28)
-- [Review overview](https://developer.apple.com/app-store/review/), [Review Help](https://developer.apple.com/help/app-review/).
+- [Review overview](https://developer.apple.com/distribute/app-review/) (the older `/app-store/review/` address redirects here, seen 2026-12-24; lists common issues), [Review Help](https://developer.apple.com/help/app-review/).
 - [Complete review information](https://developer.apple.com/help/app-review/before-submitting-for-review/complete-review/), [submit an app](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app).
 - [Review status](https://developer.apple.com/help/app-review/after-submitting-for-review/review-status/), [contact reviewer](https://developer.apple.com/help/app-review/after-submitting-for-review/contact-app-review/), [appointment](https://developer.apple.com/help/app-review/before-submitting-for-review/app-review-appointment/), [appeal](https://developer.apple.com/help/app-review/after-submitting-for-review/appeal-to-the-app-review-board), [expedite](https://developer.apple.com/help/app-review/after-submitting-for-review/request-expedited-review).
+
+## Read for version 1.7.0 (2026-12-24)
+- [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), full text, page "Last Updated: October 16, 2026": source of the clause files.
+- App Review Help: [information for a complete review](https://developer.apple.com/help/app-review/before-submitting-for-review/complete-review), [In-App Purchases for review](https://developer.apple.com/help/app-review/before-submitting-for-review/configure-in-app-purchases), [compatible devices](https://developer.apple.com/help/app-review/before-submitting-for-review/test-compatible-devices), [Bug Fix Submissions](https://developer.apple.com/help/app-review/after-submitting-for-review/bug-fix-submissions), [2.3.3 screenshots](https://developer.apple.com/help/app-review/guideline-reference/2-3-3-screenshots), [4.1 copycats](https://developer.apple.com/help/app-review/guideline-reference/4-1-prevent-copycat-rejection), [5.1.1(ii) purpose strings](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-purpose-strings), [5.1.1(v) account deletion](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion).
+- Subscriptions: [License Agreement](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/), Schedule 2 section 3.8 only, and [auto-renewable subscriptions](https://developer.apple.com/app-store/subscriptions/), section "Clearly describing subscriptions".
+- Not re-read for 1.7.0: SDK, screenshot size, age rating, distribution and HIG pages. The baseline date stays 2026-11-28.
 
 ## Privacy (checked 2026-11-28)
 - [App Privacy Details](https://developer.apple.com/app-store/app-privacy-details/), [User Privacy and Data Use](https://developer.apple.com/app-store/user-privacy-and-data-use/).

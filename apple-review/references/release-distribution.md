@@ -17,6 +17,16 @@
 - Screenshots: live reference at baseline requires medium Dynamic Island iPhone and 13-inch iPad if supported; no alpha, 1–10 screenshots per required set. iPhone Duo screenshots announced for April 2027 (specific screenshot reference mentions SDK 27.1+; broader announcement says submissions generally); recheck exact scope before submission. Do not hard-code old screenshot sizes into validation. Validate localizations and real candidate UI. Creative assets have separate rules.
 - Check upcoming ODR/Background Assets changes if relevant; review current export compliance, encryption declarations, agreements, tax/banking, rights and storefront-specific trader/legal information.
 
+## What the App Review Information section must contain (App Review Help, read 2026-12-24)
+
+- Purpose, audience, concept and business model for a new app; for an update, what changed and where to find it.
+- Device models and OS versions tested. External services used for core features (data, sign-in, payment, AI). Regional differences, or a statement that there are none.
+- Demo account that works at submission and does not expire: one per role; one with an expired subscription when auto-renewable subscriptions exist, so the purchase flow can be reviewed; any one-time code in the notes. Without the code Apple may need a call, which typically takes three to five business days.
+- Required hardware: a video filmed on a physical device while it pairs and works, not a screen recording.
+- In-App Purchase: Paid Apps Agreement active, products reviewed in the sandbox, storefront or device limits explained in the notes.
+- Documents by clause where they apply: clearance or study for 1.4.1, licences for 3.1.5, 3.2.1, 3.2.2 and 5.3, rights for 4.1 and 5.2, ethics approval for 5.1.3, law-enforcement partnership for 1.7.
+- Demonstration mode instead of an account needs Apple's prior approval (2.1(a)).
+
 ## Signing and CI
 
 Identify target, Team, bundle ID, version/build, entitlements, certificates and profile. Certificate authenticates signer; provisioning and entitlements govern permissions, while Info.plist and runtime prompts govern privacy. Separate DEV/UAT/PROD identifiers where needed, not duplicate public listings. Test production configuration without real personal data. Ensure App Store signed release archive, correct environment, no debug credentials, no private API, release build on supported real devices; validate archive and upload. Inspect actual signed entitlements and plist using Xcode/codesign on macOS. Check iOS minimum target, device families, orientation and fallback for unsupported APIs/model hardware. Flutter: review flavors, Runner config, Podfile/lockfiles, plugin manifests and native archive; React Native: iOS target, pods, JS bundle and native dependencies. Swift: project settings, packages, Info.plist, entitlements and archive. No framework is inherently compliant.

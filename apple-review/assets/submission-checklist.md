@@ -2,6 +2,7 @@
 
 Mark PASS only with evidence; FAIL, UNKNOWN or N/A with reason otherwise.
 - [ ] Official guidelines, upcoming requirements, platform SDK, ASC release notes and territory rules checked today.
+- [ ] All five clause files walked (`references/guidelines/`): every row has PASS, FAIL, UNKNOWN or N/A with a reason (rows that share one reason may be grouped), including the rows for other targets in the project (Mac, Apple TV, extensions, widgets, App Clips).
 - [ ] Audience, meaningful core workflows and product utility validated; differentiation evidence if saturated category.
 - [ ] Saturated category (4.3(b)): recent approvals on the target storefront listed with their one distinguishing hook; our hook stated in one sentence and visible in the first screens; App Review asked before reintroducing a feature that was cut after a 4.3(b) rejection.
 - [ ] Production release archive/version/build/commit verified; supported OS/device families, launch screen, signing and entitlements validated.
@@ -20,6 +21,13 @@ Mark PASS only with evidence; FAIL, UNKNOWN or N/A with reason otherwise.
 - [ ] Data rights are written as they work: "download in tab X, deleted with the account" when there is no separate delete button. A tool that starts sending data (for example a compass reading) has its "stays on the device" policy line corrected. (5.1.1(i), 5.1.1(v))
 - [ ] The Release bundle (not the debug build) was browsed as a guest: no test badge, no test host for sign-in or payments, sign-in prompts work. (2.1(a), 2.2)
 - [ ] UGC safeguards, child safety, medical/financial/other regulated features and permissions verified as applicable.
+- [ ] Health, financial, gambling, VPN and similar claims: method, licence or clearance on file per storefront, and the submitting account is the entity that provides the service. No health reading comes from device sensors alone. (1.4.1, 3.2.1, 3.2.2, 5.1.1(ix), 5.3, 5.4)
+- [ ] Support URL and in-app contact opened while signed out; a test message was answered. (1.5)
+- [ ] Each permission request names the feature and gives an example, in every language, including requests an SDK triggers; each permission was denied and the rest of the app still worked. (5.1.1(ii), 5.1.1(iv))
+- [ ] Account deletion: easy to find, deletes and does not only deactivate, no phone call or email needed, says how long it takes and what happens to a running subscription. (5.1.1(v))
+- [ ] No feature, content or reward is locked behind a rating, a review, another download, notifications, location or tracking; ratings use the system prompt only. (3.2.2(x), 4.5.4, 5.1.2(i), 5.6.1)
+- [ ] The purchase screen itself states the name, what the user gets, full price, period, renewal and how to cancel; a trial shows its length and the price after it; the amount billed is the most prominent price; changing tier does not create a second subscription; restore works on a clean install. (3.1.1, 3.1.2)
+- [ ] Ads appear only in the main app, are marked, close easily and can be reported. (2.5.18)
 - [ ] IAP/subscription/payments by territory, restore and disclosures tested with appropriate sandbox.
 - [ ] Each promoted In-App Purchase has its own promotional image that is not the app icon (2.3.2); each product's review screenshot shows the purchase screen of the submitted build; first-time products are attached to the version's submission.
 - [ ] On-device AI explainer/chat: machine-written label, "may contain errors" notice, suggested questions, Retry, plain-language failure with next step, specific progress text, report/feedback path (1.2) and non-AI fallback checked in the UI; model output free of Markdown; AI demo video recorded on a working runtime.
@@ -33,7 +41,9 @@ Mark PASS only with evidence; FAIL, UNKNOWN or N/A with reason otherwise.
 - [ ] Any button opening the company website: that page's payment methods checked; it does not accept In-App Purchase currency or mix it with external payment (3.1.1, 3.1.3(e)).
 - [ ] After a fastlane/API metadata push, Phased Release and other version settings re-checked.
 - [ ] Metadata matches actual build: category, age rating, description, What's New, rights, screenshots, preview, creative assets, support and privacy URLs.
+- [ ] For each device type more than half of the screenshots show the app in use; no other platform's name, badge or status bar in the app or metadata; people and accounts shown are fictional. (2.3.3, 2.3.9, 2.3.10)
 - [ ] ASC compliance questions, encryption/export, agreements, pricing, territories and distribution checked.
+- [ ] Demo accounts work on the submission day: one per role, one with an expired subscription if subscriptions exist, one-time code in the notes; tested devices, external services and regional differences listed. (2.1(a))
 - [ ] Dedicated reviewer access, sample data/QR, hardware video when needed and precise review notes prepared privately.
 - [ ] TestFlight/Ad Hoc testing completed as appropriate; no Internal Only build intended for production.
 - [ ] Build upload processed, correct build selected, review submission and release approved by human.
