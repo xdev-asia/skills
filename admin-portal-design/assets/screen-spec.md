@@ -3,7 +3,7 @@
 - User and place: <role, counter / office / ward>
 - Task in one sentence:
 - Volume: <cases per day> · Monitor: <1366×768 / 1920×1080> · Device: <scanner, printer>
-- Density: <workstation / comfortable> · Pattern: <P1–P11>
+- Density: <workstation / comfortable> · Pattern: <P1–P14, assistant panel?>
 - Module, tab title, screen code (optional), address:
 - Whose record it is: <name + second identifier, where shown; which drawers and dialogs repeat it>
 

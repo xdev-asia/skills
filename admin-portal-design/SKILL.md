@@ -1,9 +1,9 @@
 ---
 name: admin-portal-design
-description: Use when designing, building, restyling or auditing an internal admin console, back-office or operations portal that people work in all day (ERP, hospital or clinic system, service desk, billing, warehouse, CRM), especially dense multi-module screens with an icon rail, open-function tabs, a page toolbar of commands, long forms, grids and master-detail panels. Also when someone says a portal screen is cluttered, inconsistent between modules, too sparse, hard to scan or slow for expert users; when choosing toolbar button order, control heights, required and read-only field styling, table density, split panels or status colours; or when standardising many screens into a few layouts. Not for marketing pages or consumer apps.
+description: Use when designing, building, restyling or auditing an internal admin console, back-office or operations portal that people work in all day (ERP, hospital or clinic system, service desk, billing, warehouse, CRM), especially dense multi-module screens with an icon rail, open-function tabs, a page toolbar of commands, long forms, grids and master-detail panels. Also when someone says a portal screen is cluttered, inconsistent between modules, too sparse, hard to scan or slow for expert users; when choosing toolbar button order, control heights, required and read-only field styling, table density, split panels or status colours; when designing a booking or shift schedule, a triage or quick-assessment screen, an e-signature queue, or an AI assistant inside a portal; or when standardising many screens into a few layouts. Not for marketing pages or consumer apps.
 metadata:
   author: xdev-asia
-  version: "1.1.0"
+  version: "1.2.0"
   baseline-date: "2026-12-24"
 ---
 
@@ -55,7 +55,7 @@ Every command of the screen lives here, once, in this order:
 - One solid button per *surface*: the bar has one, and a filter panel, drawer or dialog has its own. A screen whose bar already has a solid button applies its filters on Enter or change instead of adding a solid Search.
 - Unavailable now: stays in place with `aria-disabled="true"`, focusable, does nothing, and its reason is linked with `aria-describedby` (a native `disabled` button cannot be reached by keyboard). Never allowed for this role: not rendered.
 - A command that only changes what one panel shows (add a line, attach a file, expand) goes in that panel's header. A command on the whole record, or one that opens another function, goes in the bar. In a list, commands on the *selected* row go in the bar; the row itself carries only open and remove. Never the same command twice.
-- An on/off command (Emergency) is a toggle button (`aria-pressed`) in the start group, and its state is also a word in the record header.
+- An on/off command ("Mark as emergency") is a toggle button (`aria-pressed`) in the start group, and its state is also a word in the record header.
 
 ## Pick a screen pattern
 
@@ -72,8 +72,12 @@ Pick one before drawing. Wireframes and rules are in [references/screen-patterns
 | pick an item on the left, review and decide on the right | **P7 Review and approve** |
 | compare or merge two records | **P8 Side by side** |
 | choose a report, set parameters, run it | **P9 Report runner** |
-| see the state of physical places (beds, rooms, tables, bays) | **P10 Resource map** |
+| see the state of physical places now (beds, rooms, tables, bays) | **P10 Resource map** |
 | start the day: counts, then drill in | **P11 Task dashboard** |
+| book people, rooms or equipment over time, and avoid clashes | **P12 Schedule** |
+| measure, choose a level and send on, in a minute or two (triage) | **P13 Quick assessment** |
+| read documents and sign them, alone or in turn | **P14 Read and sign** |
+| ask, summarise or draft with AI beside the record | **Assistant panel** on P5, P6 or P7, with rules AI-1 to AI-6 |
 
 No match: combine two patterns by panel, and say which.
 
@@ -111,7 +115,7 @@ A value people must read is never `disabled`. `readOnly` exists only for text in
 
 From supplied measurements or one screenshot only: skip the inventory and the behaviour checks, keep the findings table, and list what was not verified.
 
-**Standardise many screens**: map every screen to P1–P11, build the shell and shared components, migrate one screen per pattern as the reference, then the rest by module. Do not redesign screens one by one.
+**Standardise many screens**: map every screen to P1–P14, build the shell and shared components, migrate one screen per pattern as the reference, then the rest by module. Do not redesign screens one by one.
 
 On `@xdev-asia/ui`, the `xdev-ui-admin` skill has the matching parts (`ActionBar`, `data-density="compact"`, `data-ground="portal"`); use this skill for the decisions and that one for the code.
 
@@ -132,4 +136,8 @@ On `@xdev-asia/ui`, the `xdev-ui-admin` skill has the matching parts (`ActionBar
 | Two people with the same name in a result list, told apart by nothing | two identifiers per row, look-alikes marked in words (TB-13) |
 | A value cut or rounded on Save without a word | one length and precision for the box and the store (FM-11) |
 | "Are you sure?" on every small step | Undo; confirm only the short list in AB-11 |
+| One colour per person on a schedule; a drop that moves the booking at once | colour means status, a filter outlines the person; a drop opens the filled-in drawer (P12) |
+| The system's suggested level already selected | the suggestion beside an empty field, with its reasons (FM-14) |
+| "Sign all" for documents nobody opened | "Sign 6 read", one PIN for the batch (P14) |
+| A floating chat button; AI text that lands in the form looking like the user's own | a toggle in the bar and a docked panel; drafts marked until checked (AI-2) |
 | Hundreds of thousands of records behind a pager and no default filter | default scope (today, my department), server sort and filter |

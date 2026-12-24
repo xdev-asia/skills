@@ -1,6 +1,6 @@
 # Portal UI audit — <product>, <date>
 
-Scope: <modules, build> · Screens: <n of total, widths> · Method: admin-portal-design v1.1.0 · Claims without evidence are marked [Inference]. Translate the headings into the user's language.
+Scope: <modules, build> · Screens: <n of total, widths> · Method: admin-portal-design v1.2.0 · Claims without evidence are marked [Inference]. Translate the headings into the user's language.
 
 Coverage: <what was opened, what was not, states not seen, roles not tried>. Personal data hidden in screenshots: <yes/no>.
 
@@ -8,12 +8,12 @@ Coverage: <what was opened, what was not, states not seen, roles not tried>. Per
 <3–5 lines: the main inconsistency, what it costs users, the direction>
 
 ## Inventory
-| Screen | Module | Pattern (P1–P11) | End group, in the order seen | Solid button | Control / row height | Required · read-only · disabled look | Unnamed controls | Empty text |
+| Screen | Module | Pattern (P1–P14) | End group, in the order seen | Solid button | Control / row height | Required · read-only · disabled look | Unnamed controls | Empty text |
 |---|---|---|---|---|---|---|---|---|
 
 ## Behaviour checks (a screenshot does not show these; write "not tried" where you did not)
-| Failed save stays visible | Reload, Back, shared link | Session expiry keeps input | Focus clear of sticky bars | Input method and Enter | Paste, spaces in codes | Largest table | Two similar names | One digit too many |
-|---|---|---|---|---|---|---|---|---|
+| Failed save stays visible | Reload, Back, shared link | Session expiry keeps input | Focus clear of sticky bars | Input method and Enter | Paste, spaces in codes | Largest table | Two similar names | One digit too many | Suggested or AI-written values marked |
+|---|---|---|---|---|---|---|---|---|---|
 
 ## Findings (ranked, at most 15)
 | # | Rule (ID, or pattern P#) | Screens | Evidence (measurement or screenshot) | Consequence | Fix, and the shared component that carries it | Severity |
