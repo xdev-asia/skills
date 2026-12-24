@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 — 2026-12-24
+
+- New reference `surfaces.md`: canvas, panel, inset, row and status values for light and dark, rules SF-1 to SF-9, row states that can be combined, and what is known about "eye care" backgrounds and dark mode.
+- LY-1 and the CSS: a panel now has a 1px line as well as its tone, so groups stay visible on weak screens and in forced colours.
+- The test system is marked by colour and by word (SF-5).
+- Evals E16 to E18.
+- Checked before release: the same six questions answered twice without and twice with the new text. With it both runs gave the same light and dark values; without it each run made up its own dark palette. The CSS sample was looked at in Chrome in light, dark and forced colours. Wording changed after the last run was not tested again. No user test.
+
 ## 1.2.0 — 2026-12-24
 
 - Three screen patterns: P12 Schedule, P13 Quick assessment (triage), P14 Read and sign; and an Assistant panel to add to P5, P6 or P7, with a line on dictation.
