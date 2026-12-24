@@ -3,7 +3,7 @@ name: admin-portal-design
 description: Use when designing, building, restyling or auditing an internal admin console, back-office or operations portal that people work in all day (ERP, hospital or clinic system, service desk, billing, warehouse, CRM), especially dense multi-module screens with an icon rail, open-function tabs, a page toolbar of commands, long forms, grids and master-detail panels. Also when someone says a portal screen is cluttered, inconsistent between modules, too sparse, hard to scan or slow for expert users; when choosing toolbar button order, control heights, required and read-only field styling, table density, split panels or status colours; or when standardising many screens into a few layouts. Not for marketing pages or consumer apps.
 metadata:
   author: xdev-asia
-  version: "1.0.0"
+  version: "1.1.0"
   baseline-date: "2026-12-24"
 ---
 
@@ -38,7 +38,7 @@ One density per app area. Never mix them on one screen.
 - **Three fixed bars, 116px in total, then the canvas.** Never add a fourth: no breadcrumb row, page-title banner or second toolbar. The active function tab is the visible title; render the same text as a visually hidden `h1`.
 - **Working context sits in the top bar centre** (department, warehouse, branch, shift) because it scopes all data on every screen. It is a control, not a label.
 - **The rail holds 6–9 modules.** Clicking one opens a 260px panel *over* the canvas with its functions, at most three levels, filterable. Search (Ctrl+K) finds functions, commands on this page and records.
-- **Function tabs keep state**: data, filters, scroll and focus survive switching. A dot marks unsaved work, and closing such a tab asks first.
+- **Function tabs keep state**: data, filters, scroll and focus survive switching, and each has its own address, so reload, Back and a shared link work. A dot marks unsaved work, and closing such a tab asks first.
 
 ## The action bar
 
@@ -102,14 +102,14 @@ A value people must read is never `disabled`. `readOnly` exists only for text in
 3. Lay out at 1366×768 first, then 1920×1080. Budget the height: a 768px monitor leaves about 640px for the page in a normal browser window, so about 520px for the canvas. Extra width goes to the text and table columns; extra height goes to the table. Label and number columns do not stretch.
 4. Reuse the project's components. If several screens need the action bar, filter panel, record header, field row or empty state, build each once as a shared component.
 5. Write the states: first load, reload with old rows dimmed, empty, no match, error, saving, no permission.
-6. Check against [references/rules.md](references/rules.md), then run it: keyboard only, 200% zoom, 320px wide, 1366×768, the longest real text.
+6. Check against [references/rules.md](references/rules.md), then run it: keyboard only (Shift+Tab under the sticky bars too), the users' own input method, 200% zoom, 320px wide, 1366×768, the longest real text, the largest real table, a failed save, an expired session.
 
 **Audit a portal**
 1. Sample at least one screen per pattern and per module; screenshot at 1440×900 and measure in the browser (computed heights, fonts, colours, unnamed controls). Hide personal data before taking screenshots, and never save or submit.
 2. Fill the inventory in [assets/audit-report.md](assets/audit-report.md): pattern, action-bar order, density, states. The differences between rows are the findings.
 3. Rank by the severity scale in the template, then by number of screens affected (write "unknown" if nobody counted). Give the shared component that fixes each one.
 
-From supplied measurements or one screenshot only: skip the inventory, keep the findings table, and list what was not verified.
+From supplied measurements or one screenshot only: skip the inventory and the behaviour checks, keep the findings table, and list what was not verified.
 
 **Standardise many screens**: map every screen to P1–P11, build the shell and shared components, migrate one screen per pattern as the reference, then the rest by module. Do not redesign screens one by one.
 
@@ -127,4 +127,9 @@ On `@xdev-asia/ui`, the `xdev-ui-admin` skill has the matching parts (`ActionBar
 | `div` labels beside inputs, icon buttons with no name | make `label` a required prop of the shared field and icon button |
 | Whole-page scroll that loses the header and commands | shell fixed; the table body or one panel scrolls |
 | Airy cards, 48px rows and hero numbers on a counter screen | workstation density |
+| A failed save shown in a message that leaves after a few seconds | a banner that stays until the next save |
+| Enter that ends a Vietnamese or Chinese word also picks the highlighted row | ignore keys while the input method composes (KB-6) |
+| Two people with the same name in a result list, told apart by nothing | two identifiers per row, look-alikes marked in words (TB-13) |
+| A value cut or rounded on Save without a word | one length and precision for the box and the store (FM-11) |
+| "Are you sure?" on every small step | Undo; confirm only the short list in AB-11 |
 | Hundreds of thousands of records behind a pager and no default filter | default scope (today, my department), server sort and filter |
