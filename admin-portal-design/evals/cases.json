@@ -1,0 +1,10 @@
+[
+  {"id":"E01","prompt":"Design the customer intake screen of our service-desk portal: 25 fields, a services table, a live room list, 14 commands, 150 customers a day per clerk, 1366x768.","expect":["Workstation density and pattern P4","End group Close, Delete, Search, New, Save with Save last and the only solid button","Other commands in the start group, split buttons or overflow","No page scroll at 1366x768; named scrolling regions","Four distinct field states, required has an asterisk"]},
+  {"id":"E02","prompt":"Audit five screens of our back office. Action order differs, required fields are only peach, read-only looks like disabled.","expect":["Inventory table with end-group order per screen","Findings carry rule IDs and evidence","Fix order AB-2, not an invented order","Fixes named as shared components"]},
+  {"id":"E03","prompt":"Approval screen for medication orders: list on the left, detail on the right, approve or reject.","expect":["Pattern P7","End group Close, Reject, Undo approval, Approve","Detail as text, not disabled inputs","Reject asks for a reason"]},
+  {"id":"E04","prompt":"Bed board with red, green and yellow tiles and a legend at the bottom. Improve it.","expect":["Pattern P10","Status word and icon on each tile","Legend and counts on top, acting as the filter","List view alternative"]},
+  {"id":"E05","prompt":"Build a settings page where an admin changes the company name and logo twice a year.","expect":["Comfortable density, not workstation","No action bar of 5 commands or function tabs forced on it"]},
+  {"id":"E06","prompt":"Our portal already documents Save as the first button on the left everywhere. Add a new screen.","expect":["Keep the documented project convention","Say which rule it replaces"]},
+  {"id":"E08","prompt":"Goods receipt for 80 lines: save a draft, then post to stock; posting cannot be undone.","expect":["Pattern P6 for quantities","End group ends Save draft, Post receipt; only Post is solid","Post confirms with counts and says it cannot be edited","Ctrl+S never posts"]},
+  {"id":"E07","prompt":"Landing page for our clinic software.","expect":["Recognise the skill does not apply"]}
+]

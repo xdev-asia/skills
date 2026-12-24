@@ -1,0 +1,15 @@
+# Sources
+
+Baseline: 2026-12-24.
+
+## Field study
+A walk through one large multi-module operations portal (healthcare, web, Ant Design) at 768, 1024, 1440 and 1920px: shell, menu tree, 12 screens covering the patterns in this skill, function search, toolbar settings. Sizes, fonts and contrast were read from computed styles. **One product is one sample**: it shows what works at this density, not what is optimal, and no user test was run. Product name, addresses, screen data and brand values are left out on purpose.
+
+What the study contributed: the shell of three bars and a canvas, working context in the top bar, function tabs, two-group action bar, sizes, and the pattern list. What it contributed as counter-examples: action order differing between modules, one screen with a bottom bar, one grey for read-only and disabled, required by tint only, controls without programmatic names, one generic empty text, solid status tiles.
+
+P7, P8, P9 and P10 were each seen on one screen; treat their details as **[Inference]**. Shortcut collisions come from browser source and help pages, not from pressing the keys on Windows.
+
+## Standards (page titles checked on the baseline date)
+- WCAG 2.2 Understanding: [1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html), [1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html), [1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [1.4.4](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), [2.1.1](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), [2.1.4](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html), [2.4.6](https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html), [2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html), [2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [3.2.3](https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html), [3.2.4](https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification.html), [3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html), [3.3.2](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html), [3.3.4](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html), [4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html), [4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+- WAI-ARIA APG: [toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/), [window splitter](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/), [tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
+- Ant Design: [customize theme](https://ant.design/docs/react/customize-theme), [table](https://ant.design/components/table), [splitter](https://ant.design/components/splitter); component token names read from the `antd` 6.7.4 type files.
