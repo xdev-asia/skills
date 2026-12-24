@@ -18,6 +18,7 @@ Baseline research: 2026-11-28. Links below are authoritative starting points, no
 
 ## Privacy (checked 2026-11-28)
 - [App Privacy Details](https://developer.apple.com/app-store/app-privacy-details/), [User Privacy and Data Use](https://developer.apple.com/app-store/user-privacy-and-data-use/).
+- [Manage app privacy](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/) (read 2026-12-24): answers are app-level, are published on Publish, and should reflect the version currently on the App Store.
 - [SDK requirements](https://developer.apple.com/support/third-party-SDK-requirements/), [privacy manifest](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files), [required reason API](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api), [account deletion](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion/).
 
 ## Distribution (checked 2026-11-28)
