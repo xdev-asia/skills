@@ -11,7 +11,7 @@
 
 ## Dated technical baseline (2026-11-28)
 
-- Since 2026-04-28, relevant uploads require Xcode 26+ and applicable SDK 26+. Since 2026-09-09, iOS/iPadOS deployment target must be at least iOS 13. Starting April 2027, Apple announces SDK 27+ and deployment target iOS 15+ for iOS/iPadOS. Confirm platform-specific SDK table and date on submission day; build SDK and deployment target differ.
+- Since 2026-04-28, relevant uploads require Xcode 26+ and applicable SDK 26+. Since 2026-09-09, iOS/iPadOS deployment target must be at least iOS 13. Starting April 2027, Apple announces SDK 27+ and deployment target iOS 15+ for iOS/iPadOS ([Submitting](https://developer.apple.com/app-store/submitting/), re-read 2026-12-24; look there, not only on Upcoming Requirements). Confirm platform-specific SDK table and date on submission day; build SDK and deployment target differ.
 - SDK 27 launch-screen validation: consult TN3208 and check compiled Info.plist, not just UI code. Verify accepted Xcode versions in release notes; beta SDK acceptance for TestFlight is not necessarily production acceptance.
 - Age rating: ASC November 19 release notes introduce Shared Location and Dating and Relationships descriptors; updates/questionnaire changes require declarations and all apps by 2027-01-12. Announcement has a different rollout date; check current console. Verify territory-specific ratings, permits and App Compliance page (including mainland China AI/security declarations when applicable).
 - Screenshots: live reference at baseline requires medium Dynamic Island iPhone and 13-inch iPad if supported; no alpha, 1–10 screenshots per required set. iPhone Duo screenshots announced for April 2027 (specific screenshot reference mentions SDK 27.1+; broader announcement says submissions generally); recheck exact scope before submission. Do not hard-code old screenshot sizes into validation. Validate localizations and real candidate UI. Creative assets have separate rules.
@@ -35,7 +35,17 @@ Xcode Cloud for Apple-centric managed CI; Fastlane for flexible automation inclu
 
 ## Fastlane metadata pushes and Phased Release
 
-Observed 2026-12: pushing metadata with `deliver` / `upload_to_app_store` (metadata only, screenshots skipped) removed the version's Phased Release setting, and it had to be recreated afterwards through the App Store Connect API (`appStoreVersionPhasedReleases`). [Inference] Re-check this behavior on your fastlane version. Check Phased Release (and other version settings) after every metadata push, before submitting.
+Observed 2026-12: pushing metadata with `deliver` / `upload_to_app_store` (metadata only, screenshots skipped) removed the version's Phased Release setting, and it had to be recreated afterwards through the App Store Connect API (`appStoreVersionPhasedReleases`). The cause is in deliver's source (read 2026-12-24, fastlane 2.227.1 and 2.243.0): `phased_release` defaults to `false`, and with `false` deliver deletes an existing Phased Release. Leaving the option out therefore removes the setting too. Pass `phased_release: true` for every version that should have it; deliver then also creates it if it is missing:
+
+```ruby
+upload_to_app_store(
+  skip_binary_upload: true,
+  skip_screenshots: true,
+  phased_release: true
+)
+```
+
+Read the setting back (and other version settings) after every metadata push, before submitting.
 
 Observed 2026-12 with fastlane 2.243.0, when `upload_to_app_store` also created the version (`overwrite_screenshots: true`, no build):
 - The new version started with the previous version's screenshot sets, the iPhone Duo set included. `overwrite_screenshots` deleted all of them and uploaded only the sets in the screenshots folder. The live version kept its own sets. Decide for each set: upload a new one or leave it empty on purpose.
