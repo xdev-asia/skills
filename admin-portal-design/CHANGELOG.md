@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 — 2026-12-24
+
+- Three screen patterns: P12 Schedule, P13 Quick assessment (triage), P14 Read and sign; and an Assistant panel to add to P5, P6 or P7, with a line on dictation.
+- Rules AI-1 to AI-6 for an assistant; FM-13 (number fields, with a parser and its cases), FM-14 (a system suggestion is not the person's answer), TB-15 (grouped rows with subtotals).
+- FM-12: where unusual values are the daily work, the usual range adds High or Low; only a likely typing error is asked about.
+- Made clearer: focus after completing on queue screens (AB-9, ST-6), Ctrl+Enter without a confirmation (AB-10), leaving with unsaved work (AB-11), switches are not tabs (LY-5), folding for P12 to P14 (LY-6), narrow schedule blocks (ST-1, TB-13), the end group of P5, a scan beside the lines in P6.
+- Evals E11 to E15; the audit report has a check for suggested and AI-written values.
+- Checked before release: two designs of four screens with 1.1.0, three with the new text (one outside healthcare), then two runs of 16 questions; the parser run on 35 inputs. The wording changed after the last run was not tested again. No user test.
+
 ## 1.1.0 — 2026-12-24
 
 - Seven rules for behaviour a screenshot does not show: SH-8 (own address per function and record), SH-9 (session expiry keeps input), LY-8 (focus clear of sticky bars), LY-9 (motion), FM-10 (paste and spaces in codes), TB-11 (largest table), KB-6 (input methods and Enter).
