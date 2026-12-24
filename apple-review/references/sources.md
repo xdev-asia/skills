@@ -32,6 +32,13 @@ Read for the points named here, not in full.
 - [Foundation Models acceptable use](https://developer.apple.com/support/terms/acceptable-use-requirements-for-the-foundation-models-framework): prohibited uses.
 - fastlane deliver source, versions 2.227.1 and 2.243.0: `options.rb` and `upload_metadata.rb`, `phased_release` only.
 
+## Read for version 1.7.2 (2026-12-24)
+Read for the points named here, not in full.
+- [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/): 1.2 (what does not belong on the App Store), 2.5.19, 5.1.2(i).
+- Appeals: [review overview](https://developer.apple.com/distribute/app-review/) (one per submission), [appeal page](https://developer.apple.com/help/app-review/after-submitting-for-review/appeal-to-the-app-review-board) (one per rejected or removed app; reply first; when not to appeal), [review status](https://developer.apple.com/help/app-review/after-submitting-for-review/review-status) (resubmitting closes the appeal). The first two word the limit differently.
+- HIG Generative AI, [JSON version](https://developer.apple.com/tutorials/data/design/human-interface-guidelines/generative-ai.json): "Let people share feedback on outputs".
+- For the sample project in `evals/files`: [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications) and the fastlane 2.243.0 source (`upload_metadata.rb`, `age_rating_declaration.rb`) for file names and keys.
+
 ## Payment options by region (opened 2026-12-24)
 Starting points for 3.1.1(a). Terms, fees and minimum OS versions change, so read the page for each storefront on the day. The list may be incomplete: a storefront missing here is not proof that Apple allows nothing there.
 - United States: no entitlement is needed for buttons, external links or other calls to action (Guidelines 3.1.1(a)).

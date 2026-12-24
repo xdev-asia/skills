@@ -1,0 +1,1 @@
+Open the Trails tab and tap the plus button to add a trail. Each trail shows its length.

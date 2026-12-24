@@ -1,0 +1,4 @@
+app_identifier("com.example.trailnotes")
+app_version("1.2.0")
+app_rating_config_path("./fastlane/age_rating.json")
+submit_for_review(false)
