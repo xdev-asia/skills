@@ -10,7 +10,7 @@ One row per clause of the [App Review Guidelines](https://developer.apple.com/ap
 | 2.3 | Every submission | Compare each sentence and image of the store page with the submitted build, once per version. | store/docs |
 | 2.3.1(a) | Every submission | Notes name each new or changed feature and its tap path; no "bug fixes" only when features changed; no claim the build cannot show. | runtime, store/docs |
 | 2.3.1(b) | History of rejections or promises | List earlier promises to App Review and compare them with this build. | store/docs |
-| 2.3.2 | In-App Purchase shown in metadata or promoted | Screenshots and description mark paid items. Each promoted product has its own image, name and description; start a purchase from the store page and complete it in the app. | runtime, store/docs |
+| 2.3.2 | In-App Purchase shown in metadata or promoted | Screenshots and description mark paid items. Each promoted product has its own image (not a screenshot, not like the app icon), name and description; start a purchase from the store page and complete it in the app. | runtime, store/docs |
 | 2.3.3 | Every submission | Per device type, count screenshots that show the app in use: more than half. Retake after any interface change. | store/docs |
 | 2.3.4 | App previews | Each shot is a capture of the submitted build; overlays only explain. | store/docs |
 | 2.3.5 | Every submission | Compare the primary category with Apple's definition and the core flow. | store/docs |
