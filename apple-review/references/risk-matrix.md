@@ -1,6 +1,6 @@
 # Risk-based review matrix
 
-Use live [guidelines](https://developer.apple.com/app-store/review/guidelines/) to confirm every subsection and exception. This is an audit framework, not a reproduction of the policy. For each applicable control identify evidence and a test. Use all sections, including rules not listed here if relevant.
+Use live [guidelines](https://developer.apple.com/app-store/review/guidelines/) to confirm every subsection and exception. This is an audit framework, not a reproduction of the policy. For each applicable control identify evidence and a test. Use all sections, including rules not listed here if relevant. The clause files in `guidelines/` hold one check per clause; this file holds the higher-risk domains and the lessons observed in real reviews.
 
 | Domain | Starting guideline | Inspect / verify |
 |---|---|---|
