@@ -27,6 +27,12 @@ Xcode Cloud for Apple-centric managed CI; Fastlane for flexible automation inclu
 
 Observed 2026-12: pushing metadata with `deliver` / `upload_to_app_store` (metadata only, screenshots skipped) removed the version's Phased Release setting, and it had to be recreated afterwards through the App Store Connect API (`appStoreVersionPhasedReleases`). [Inference] Re-check this behavior on your fastlane version. Check Phased Release (and other version settings) after every metadata push, before submitting.
 
+Observed 2026-12 with fastlane 2.243.0, when `upload_to_app_store` also created the version (`overwrite_screenshots: true`, no build):
+- The new version started with the previous version's screenshot sets, the iPhone Duo set included. `overwrite_screenshots` deleted all of them and uploaded only the sets in the screenshots folder. The live version kept its own sets. Decide for each set: upload a new one or leave it empty on purpose.
+- `demoAccountRequired` was false afterwards although the demo user name and password were still there. In deliver's source the flag is set from the review information passed to it, so a lane that passes only notes turns it off. Turn it back on and read it back.
+- The new version had no review attachment, no selected build and no Phased Release. Set them before submitting.
+- To correct one field later, update that field through the App Store Connect API instead of running the whole push again.
+
 ## Swapping the build or merging versions while Waiting for Review
 
 Observed 2026-12 with no new In-App Purchase in the version: cancel the submission with `PATCH reviewSubmissions/<id>` `canceled:true`; the version becomes DEVELOPER_REJECTED. Rename it with `versionString` if needed, attach the new build, then create a new `reviewSubmission` and `reviewSubmissionItem` and submit, all by API. The queue position resets, so do this only when the change is worth the wait. First-time In-App Purchases may still need the web flow (see the rejection playbook).
