@@ -1,9 +1,9 @@
 ---
 name: admin-portal-design
-description: Use when designing, building, restyling or auditing an internal admin console, back-office or operations portal that people work in all day (ERP, hospital or clinic system, service desk, billing, warehouse, CRM), especially dense multi-module screens with an icon rail, open-function tabs, a page toolbar of commands, long forms, grids and master-detail panels. Also when someone says a portal screen is cluttered, inconsistent between modules, too sparse, hard to scan or slow for expert users; when choosing toolbar button order, control heights, required and read-only field styling, table density, split panels or status colours; when designing a booking or shift schedule, a triage or quick-assessment screen, an e-signature queue, or an AI assistant inside a portal; or when standardising many screens into a few layouts. Not for marketing pages or consumer apps.
+description: Use when designing, building, restyling or auditing an internal admin console, back-office or operations portal that people work in all day (ERP, hospital or clinic system, service desk, billing, warehouse, CRM), especially dense multi-module screens with an icon rail, open-function tabs, a page toolbar of commands, long forms, grids and master-detail panels. Also when someone says a portal screen is cluttered, inconsistent between modules, too sparse, hard to scan or slow for expert users; when choosing toolbar button order, control heights, required and read-only field styling, table density, split panels, status colours, the page background, panel and header colours or a dark theme; when designing a booking or shift schedule, a triage or quick-assessment screen, an e-signature queue, or an AI assistant inside a portal; or when standardising many screens into a few layouts. Not for marketing pages or consumer apps.
 metadata:
   author: xdev-asia
-  version: "1.2.0"
+  version: "1.3.0"
   baseline-date: "2026-12-24"
 ---
 
@@ -31,7 +31,7 @@ One density per app area. Never mix them on one screen.
 │ 44 ├ action bar 44 ─ [feature commands … ⋯]                    [Close][Delete][Search][New][ Save ] ────┤
 │    ├ canvas (grey, 8px padding, 8px gaps) ────────────────────────────────────────────────────────────── ┤
 │    │  record header / filter panel                                                                      │
-│    │  white panels, 12px padding, 4px radius, no shadow                                                 │
+│    │  panels (white in light), 1px line, 12px padding, no shadow                                        │
 └────┴──────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -85,13 +85,25 @@ No match: combine two patterns by panel, and say which.
 
 Workstation: control 28 · table header and row 36 · form row pitch 36 (28 + 8) · panel padding 12 · gap between panels 8 · label column 88–152, one width per panel · type 12 labels and table text, 13–14 values, 14/600 panel titles, nothing under 12 · radius 4 · icon 16. Tokens, state colours and an Ant Design theme: [references/tokens.md](references/tokens.md).
 
+## Surfaces and background
+
+Values for both themes, row states and the evidence: [references/surfaces.md](references/surfaces.md). Take the values from its table; do not make up a dark palette.
+
+- Light is the default, dark is the user's choice. One canvas tone for every screen of the app.
+- Three tones behind content at most: canvas, panel, inset. A panel has the lighter tone **and** a 1px line, in both themes; shadow only on what floats.
+- The canvas is a neutral or barely tinted grey, the same everywhere. Department or role is a name in the top bar. The test system has its own top-bar colour **and** the word TEST in the bar, the page title and on prints.
+- Strong colour is for what needs action. Status is dark text on a pale tint with an icon and a word.
+- Hover, selected, focus, unread and warning each have their own channel, so a row can carry all of them.
+- The selected tab, the current rail item and the solid button stay recognisable when the system replaces the colours (`forced-colors`).
+- "Eye care" green, "white hurts the eyes", "dark is healthier": say what is known (the table there), then offer screen brightness and the dark theme.
+
 ## Field states
 
 Four states, four different looks. Colour is always the second signal.
 
 | state | look | code |
 |---|---|---|
-| editable | white, 1px border at 3:1 | |
+| editable | the panel tone (white in light), 1px border at 3:1 | |
 | required | the same + `*` on the label; a pale warm tint is allowed as an extra, gone once filled | `required` |
 | read-only | no fill, no border box, normal text; focusable and copyable | `readOnly` |
 | disabled | grey fill, muted text, the reason as text beside it | `disabled` |
@@ -102,7 +114,7 @@ A value people must read is never `disabled`. `readOnly` exists only for text in
 
 **Design or build a screen**
 1. Fill [assets/screen-spec.md](assets/screen-spec.md): user, task, volume per day, monitor size, commands, fields. Ask only for what changes the pattern.
-2. Pick the pattern and density. Sort every command into start group, end group, panel or row.
+2. Pick the pattern and density. Sort every command into start group, end group, panel or row. Drop the fields nobody needs for this task before making rows tighter: in a study of 20 intensive-care doctors, a screen with 102 relevant values gave fewer errors than one with 1,008.
 3. Lay out at 1366×768 first, then 1920×1080. Budget the height: a 768px monitor leaves about 640px for the page in a normal browser window, so about 520px for the canvas. Extra width goes to the text and table columns; extra height goes to the table. Label and number columns do not stretch.
 4. Reuse the project's components. If several screens need the action bar, filter panel, record header, field row or empty state, build each once as a shared component.
 5. Write the states: first load, reload with old rows dimmed, empty, no match, error, saving, no permission.
@@ -130,6 +142,8 @@ On `@xdev-asia/ui`, the `xdev-ui-admin` skill has the matching parts (`ActionBar
 | Solid tiles in red, green and yellow with a legend at the bottom | neutral tile, status word and icon, colour as an accent; legend on top doubles as the filter |
 | `div` labels beside inputs, icon buttons with no name | make `label` a required prop of the shared field and icon button |
 | Whole-page scroll that loses the header and commands | shell fixed; the table body or one panel scrolls |
+| A canvas colour per department; a green "eye care" page | neutral canvas, the name in the top bar (SF-2, SF-6) |
+| Dark theme made by inverting; panels that melt into the canvas | the dark values, a lighter panel with a line (SF-1, SF-8) |
 | Airy cards, 48px rows and hero numbers on a counter screen | workstation density |
 | A failed save shown in a message that leaves after a few seconds | a banner that stays until the next save |
 | Enter that ends a Vietnamese or Chinese word also picks the highlighted row | ignore keys while the input method composes (KB-6) |

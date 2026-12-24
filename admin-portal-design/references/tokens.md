@@ -35,25 +35,27 @@ Line height 16 for 12px, 20 for 13–14px. Use a font with full diacritics for t
 | disabled fill | disabled controls only | `#e6ebf1` | |
 | info, positive, caution, negative | status text on its soft tint | | text ≥ 4.5:1 on the tint |
 
+The dark theme, the status pairs, hover and selected rows: [surfaces.md](surfaces.md#values).
+
 One accent. Brand colour goes in the shell and accent, never in status. Check pairs with a contrast tool; do not judge by eye.
 
 ## CSS
 
 ```css
 :root {
-  --canvas: #e6ebf1; --panel: #fff; --line: #d5dde7; --line-strong: #75869c;
+  --canvas: #e6ebf1; --panel: #fff; --inset: #e6ebf1; --line: #d5dde7; --line-strong: #75869c;
   --ink: #1b2738; --muted: #526176; --accent: #0b7285;
   --control-h: 28px; --row-h: 36px; --pad: 12px; --gap: 8px; --label-w: 112px;
 }
 .screen { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; background: var(--canvas); }
 .action-bar { display: flex; justify-content: space-between; gap: var(--gap); padding: 8px 12px; background: var(--panel); }
 .canvas { display: grid; gap: var(--gap); padding: var(--gap); min-height: 0; }
-.panel { min-height: 0; overflow: auto; padding: var(--pad); border-radius: 4px; background: var(--panel); }
+.panel { min-height: 0; overflow: auto; padding: var(--pad); border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 8px 16px; }
 .field { display: grid; grid-template-columns: var(--label-w) minmax(0, 1fr); align-items: center; gap: 4px; font-size: 12px; }
 .field :is(input:not([type="checkbox"], [type="radio"]), select) { box-sizing: border-box; height: var(--control-h); border: 1px solid var(--line-strong); border-radius: 4px; font-family: inherit; font-size: 13px; }
 .field input[readonly] { border-color: transparent; background: none; }                 /* readable, focusable; :read-only would also match disabled */
-.field :is(input, select, textarea):disabled { background: var(--canvas); color: var(--muted); }
+.field :is(input, select, textarea):disabled { background: var(--inset); color: var(--muted); }
 @media (max-width: 767.98px) {
   .field { grid-template-columns: 1fr; }
   .field :is(input:not([type="checkbox"], [type="radio"]), select) { height: 44px; font-size: 16px; }
