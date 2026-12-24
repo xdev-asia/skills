@@ -47,7 +47,7 @@ Left: facts to read. Centre: what the user writes. Right: who, when and the outc
 
 ## P6 Document with lines
 ```
-├ document no. & type ──┬ payer / payment methods ──────┬ invoice details ───────┤
+├ no. · type · whose ───┬ payer / payment methods ──────┬ invoice details ───────┤
 │ amounts, right-aligned│ method, amount, reference [+] │ company, tax code      │
 ├ lines table ▒ ────────┴───────────────────────────────┴────────────────────────┤
 └ selected 4 of 9 · subtotal · covered · discount ·            To pay 1,250,000 ─┘
@@ -59,7 +59,7 @@ Void and refund are start-group commands with a confirmation that names the amou
 ## P7 Review and approve
 ```
 ├ items 320 ▒ ───┬ [Summary][Lines] detail, read-only ▒ ─────────────────────────┤
-│ time · status  │ facts as label–value text; changed values marked              │
+│ time · status  │ whose it is (LY-10), then label–value text; changes marked    │
 ├ attachments ───┼ comment [………………………………] ───────────────────────────────────────┤
 └────────────────┴───────────────────────────────────────────────────────────────┘
 ```
@@ -81,7 +81,7 @@ Start: Print, Export ▾ (Excel, raw data). End: `Close · Run`. The same white 
 ├ [Ward ▾] [Room type ▾]   legend = filter: [All 5] [● In use 3] [◐ Cleaning 1] [○ Free 1] ┤
 ├ tile 180×96 (min 144×72): code · status word + icon · occupant · note ────────────────────────────────┤
 ```
-Fit all places on one screen when they fit at the minimum size, else group by area and scroll; when tiles shrink, drop the note first, then the occupant's second line, never the code or status. Start: the verbs on the selected place (Assign, Move, Mark as cleaned, Print ▾). End: Close · Reload; the Map/List switch sits with the legend. Assign and Move open a drawer to choose the second object, with their own solid button; dragging is only a shortcut (LY-3, WCAG 2.5.7).
+Fit all places on one screen when they fit at the minimum size, else group by area and scroll; when tiles shrink, drop the note first, then the occupant's second line unless another occupant has a similar name (TB-13), never the code or status. Start: the verbs on the selected place (Assign, Move, Mark as cleaned, Print ▾). End: Close · Reload; the Map/List switch sits with the legend. Assign and Move open a drawer to choose the second object, with their own solid button; dragging is only a shortcut (LY-3, WCAG 2.5.7).
 
 Neutral tile with a coloured status dot or header, not a solid fill; the text keeps 4.5:1. Status word and icon on every tile. The counts and the legend are one control, on top. A tile is a button: click selects, commands are in the action bar. Offer a list view of the same data.
 

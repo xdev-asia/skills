@@ -1,6 +1,6 @@
 # Portal UI audit — <product>, <date>
 
-Scope: <modules, build> · Screens: <n of total, widths> · Method: admin-portal-design v1.0.0 · Claims without evidence are marked [Inference]. Translate the headings into the user's language.
+Scope: <modules, build> · Screens: <n of total, widths> · Method: admin-portal-design v1.1.0 · Claims without evidence are marked [Inference]. Translate the headings into the user's language.
 
 Coverage: <what was opened, what was not, states not seen, roles not tried>. Personal data hidden in screenshots: <yes/no>.
 
@@ -11,11 +11,15 @@ Coverage: <what was opened, what was not, states not seen, roles not tried>. Per
 | Screen | Module | Pattern (P1–P11) | End group, in the order seen | Solid button | Control / row height | Required · read-only · disabled look | Unnamed controls | Empty text |
 |---|---|---|---|---|---|---|---|---|
 
+## Behaviour checks (a screenshot does not show these; write "not tried" where you did not)
+| Failed save stays visible | Reload, Back, shared link | Session expiry keeps input | Focus clear of sticky bars | Input method and Enter | Paste, spaces in codes | Largest table | Two similar names | One digit too many |
+|---|---|---|---|---|---|---|---|---|
+
 ## Findings (ranked, at most 15)
 | # | Rule (ID, or pattern P#) | Screens | Evidence (measurement or screenshot) | Consequence | Fix, and the shared component that carries it | Severity |
 |---|---|---|---|---|---|---|
 
-Severity: **Critical** (wrong data, or a wrong click that loses work) · **High** (blocks some users or a frequent task, or makes a wrong click likely) · **Medium** (slower) · **Low** (polish).
+Severity: **Critical** (the system itself stores or shows wrong data, or work is lost; an accepted typing error is High) · **High** (blocks some users or a frequent task, makes a wrong record or a wrong click likely, or leaves data out of view) · **Medium** (slower) · **Low** (polish).
 
 ## Keep
 <what already works and must survive>
