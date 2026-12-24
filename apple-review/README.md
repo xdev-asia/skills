@@ -9,7 +9,7 @@ Example invocation: `Use apple-review to audit this iOS/Flutter project for its 
 
 Rejection invocation: `Use apple-review to investigate these 4.2/4.3 rejection messages. Compare real competitor workflows, assess the actual release build, propose minimal compliant fixes and draft an English reply. Do not submit anything.`
 
-Optional scanner: `python3 scripts/preflight.py /path/to/project --output /tmp/apple-review.json` from the skill directory. Review every candidate hit manually. Use `--help` for options. Run `python3 -m unittest discover -s scripts -p 'test_*.py'` for scanner tests. Evaluation cases are prompts with expectations; the changelog says when they were last run and scored, and with what limits. A case with `files` (E06) needs the named sample project: copy that folder outside the skill and give the agent the path of the copy, so that it does not see the expectations.
+Optional scanner: `python3 scripts/preflight.py /path/to/project --output /tmp/apple-review.json` from the skill directory. Review every candidate hit manually. Use `--help` for options. Run `python3 -m unittest discover -s scripts -p 'test_*.py'` for scanner tests. Evaluation cases are prompts with expectations; the changelog says when they were last run and scored, and with what limits. A case with `files` (E06) needs the named sample project: copy that folder outside the skill and give the agent the path of the copy, so that it does not see the expectations. The sample has other small differences besides the three planted ones; reporting a true one is not an error.
 
 ## Structure
 - SKILL.md: activation and workflow

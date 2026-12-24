@@ -37,7 +37,7 @@ The HIG Generative AI page has a change-log entry dated June 8, 2026: "Added gui
 - Retry next to each result.
 - Failure text that describes "what happened in plain language" and offers "a clear next step"; when a request is blocked, coach the person and give example requests.
 - Specific progress text ("Summarizing key themes from your notes"), not "Processing…".
-- A voluntary way to give feedback on a result or report it: this page says "Let people share feedback on outputs". [Inference] Guideline 1.2 counts "AI content creation apps" among apps with user-generated content; it does not say whether an app that only explains the user's own data is one. This skill recommends a report path on each result either way.
+- A voluntary way to give feedback on a result or report it: this page says "Let people share feedback on outputs". Guideline 1.2 counts "AI content creation apps" among apps with user-generated content; it does not say whether an app that only explains the user's own data is one. [Inference] Applying 1.2 here is a cautious reading, so this skill recommends a report path on each result either way.
 - A non-AI fallback when the model is unavailable: Foundation Models "requires a compatible device with Apple Intelligence turned on".
 
 Observed 2026-12 with Apple's on-device Foundation Models:
