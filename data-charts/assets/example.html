@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One chart, done fully</title>
+<style>
+/* One column chart with everything a real one needs. Copy the parts you use; the numbers are made up. */
+:root{color-scheme:light dark;--page:light-dark(#f4f6f9,#17191f);--card:light-dark(#fff,#1f222a);--ink:light-dark(#1c2230,#eceff5);--soft:light-dark(#566074,#a9b2c3);--line:light-dark(#d9dee7,#383d49);
+ --s1:light-dark(#2841b9,#5b81fe);--rest:light-dark(#8a93a6,#646e82);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box}body{margin:0;padding:24px;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.set{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}.wide{grid-column:1/-1}
+figure{margin:0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;min-width:0;break-inside:avoid}
+.say{font-size:18px;font-weight:650;line-height:1.35;margin:0;text-wrap:balance}.what{color:var(--soft);font-size:14px;margin:4px 0 12px}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}svg .v{fill:var(--ink)}svg .key{fill:var(--ink);font-weight:650}
+details{margin-top:12px;font-size:14px}summary{cursor:pointer;min-height:28px;display:list-item}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:4px 0;border-bottom:1px solid var(--line);font-weight:400}td{text-align:right}
+@media print{:root{color-scheme:light}.set{grid-template-columns:1fr 1fr}figure{break-inside:avoid}body{padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}figure{border-color:#999}summary{display:none}details::details-content{content-visibility:visible;height:auto}tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));column-gap:24px}tr{display:flex;justify-content:space-between;border-bottom:1px solid #ccc}th,td{border:0}}
+</style></head><body><div class="set"></div>
+<script>
+// ---- numbers: one place decides the unit, so axis, labels, sentence and table agree
+const vi = (n, d = 0) => new Intl.NumberFormat("vi-VN", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n).replace(/^-/, "−");   // same decimals everywhere
+function scaleOf(values, unit) {                                   // "đồng" becomes nghìn, triệu or tỷ đồng by the largest value
+  const m = Math.max(0, ...values.map(Math.abs)); if (unit !== "đồng") return { k: 1, d: m < 10 && !values.every(Number.isInteger) ? 1 : 0, unit };
+  const [k, name] = m >= 1e9 ? [1e9, "tỷ "] : m >= 1e6 ? [1e6, "triệu "] : m >= 1e3 ? [1e3, "nghìn "] : [1, ""];
+  return { k, d: values.every(v => Number.isInteger(v / k)) ? 0 : m / k < 10 ? 2 : m / k < 100 ? 1 : 0, unit: name + "đồng" };
+}
+const MONTH = p => "tháng " + +p.slice(5);
+
+// ---- the sentence is computed, with a branch for every case the data can take
+function say(rows, s, subject) {
+  const known = rows.filter(r => r.value != null), full = known.filter(r => !r.partial);
+  if (!known.length) return `Chưa có số liệu ${subject}`;
+  if (known.every(r => r.value === 0)) return `Không phát sinh ${subject} trong ${known.length} tháng có số liệu`;
+  if (full.length < 2) { const r = known.at(-1); return `${cap(subject)} ${MONTH(r.period)}: ${vi(r.value / s.k, s.d)} ${s.unit}${r.partial ? `, mới đến ${r.partial}` : ""}. Chưa có tháng trọn nào khác để so`; }
+  const now = full.at(-1), i = rows.indexOf(now), before = rows[i - 1];
+  if (!before || before.value == null || before.partial) return `${cap(subject)} ${MONTH(now.period)}: ${vi(now.value / s.k, s.d)} ${s.unit}. Tháng trước đó không có số liệu để so`;
+  if (before.value <= 0) return `${cap(subject)} ${MONTH(now.period)}: ${vi(now.value / s.k, s.d)} ${s.unit}; tháng trước: ${vi(before.value / s.k, s.d)}`;   // no percentage from zero or below
+  const p = (now.value - before.value) / before.value * 100;
+  return Math.abs(p) < 1 ? `${cap(subject)} ${MONTH(now.period)} gần như bằng tháng trước` : `${cap(subject)} ${MONTH(now.period)} ${p > 0 ? "tăng" : "giảm"} ${vi(Math.abs(p), 1)}% so với tháng trước`;
+}
+const cap = t => t[0].toUpperCase() + t.slice(1);
+
+// ---- labels are measured, then dropped by importance; a note is never dropped or cut short, and names its own period in case the label above it was dropped
+const near = (a, b) => a.x < b.x + b.width + 3 && b.x < a.x + a.width + 3 && a.y + 4 < b.y + b.height && b.y + 4 < a.y + a.height;
+function fit(items) {
+  const kept = []; for (const it of items.sort((a, b) => b.must - a.must)) { const b = it.el.getBBox(); if (it.must < 3 && kept.some(k => near(b, k))) it.el.remove(); else kept.push(b); }
+}
+function draw(fig, set, width) {
+  const rows = set.rows, s = scaleOf(rows.map(r => r.value ?? 0), set.unit), box = fig.querySelector(".plot"), W = Math.max(180, width || box.clientWidth);
+  fig.querySelector(".say").textContent = say(rows, s, set.subject);
+  const known = rows.filter(r => r.value != null); if (known.length < 2 || known.every(r => r.value === 0)) { box.replaceChildren(); return; }   // the sentence is enough
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), el = (n, a, t) => { const e = document.createElementNS("http://www.w3.org/2000/svg", n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.append(e); return e; };
+  box.replaceChildren(svg); const wide = t => { const e = el("text", {}, t), w = e.getComputedTextLength(); e.remove(); return w; };
+  const num = r => vi(r.value / s.k, s.d), hi = Math.max(0, ...known.map(r => r.value)), lo = Math.min(0, ...known.map(r => r.value));
+  const all = Math.max(...known.map(r => wide(num(r)))) + 6 <= W / rows.length;            // every value fits over its own column, or only the ones that matter
+  const ticks = all ? [] : niceTicks(lo, hi), left = all ? 0 : Math.max(...ticks.map(t => wide(vi(t / s.k, s.d)))) + 8;
+  const H = 230, top = 24, foot = H - 40, base = foot - (lo < 0 ? 20 : 0), max = Math.max(hi, ...ticks), min = Math.min(lo, ...ticks), y = v => base - (v - min) / (max - min) * (base - top), step = (W - left) / rows.length, w = Math.min(48, step * .7), full = rows.filter(r => r.value != null && !r.partial).at(-1);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", fig.querySelector(".say").textContent + ". Số từng tháng có trong bảng bên dưới.");
+  const id = "h" + Math.random().toString(36).slice(2, 8); svg.insertAdjacentHTML("beforeend", `<defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.5" height="6" fill="var(--s1)"/></pattern></defs>`);
+  for (const t of ticks) { el("line", { x1: left, x2: W, y1: y(t), y2: y(t), stroke: "var(--line)" }); el("text", { x: left - 8, y: y(t) + 4, "text-anchor": "end" }, vi(t / s.k, s.d)); }
+  const months = [], values = [], X = i => left + step * (i + .5), T = p => (step < 30 ? "" : "T") + +p.slice(5);
+  const note = (i, j, t) => { const e = el("text", { x: (X(i) + X(j)) / 2, y: foot + 35, "text-anchor": "middle", class: "v" }, t), b = e.getBBox(); if (b.x + b.width > W) { e.setAttribute("text-anchor", "end"); e.setAttribute("x", W); } else if (b.x < 0) { e.setAttribute("text-anchor", "start"); e.setAttribute("x", 0); } };
+  rows.forEach((r, i) => { const x = X(i), hot = r === full, gap = r.value == null;
+    if (gap) { let j = i; while (rows[j + 1]?.value === null) j++; if (rows[i - 1]?.value !== null) { el("rect", { x: x - w / 2, y: top, width: X(j) - x + w, height: base - top, fill: "none", stroke: "var(--soft)", "stroke-dasharray": "2 4" }); note(i, j, `T${+r.period.slice(5)}${j > i ? "–T" + +rows[j].period.slice(5) : ""} thiếu số`); } }
+    else { el("rect", { x: x - w / 2, y: Math.min(y(r.value), y(0)), width: w, height: Math.max(1, Math.abs(y(r.value) - y(0))), fill: r.partial ? `url(#${id})` : hot ? "var(--s1)" : "var(--rest)", ...(r.partial && { stroke: "var(--s1)" }) });
+      if (all || hot) values.push({ el: el("text", { x, y: r.value < 0 ? y(r.value) + 16 : y(r.value) - 6, "text-anchor": "middle", class: hot ? "key" : "v" }, num(r)), must: hot ? 2 : r.partial ? 1 : 0 });
+      if (r.partial) note(i, i, `T${+r.period.slice(5)} đến ${r.partial}`); }
+    months.push({ el: el("text", { x, y: foot + 18, "text-anchor": "middle", ...(hot && { class: "key" }) }, T(r.period)), must: r.partial || gap || hot ? 2 : i % 2 ? 0 : 1 }); });
+  el("line", { x1: left, x2: W, y1: y(0), y2: y(0), stroke: "var(--soft)" }); fit(values); fit(months);
+}
+function niceTicks(lo, hi) { const raw = (hi - lo) / 3, p = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map(m => m * p).find(v => v >= raw), out = []; for (let t = Math.floor(lo / st) * st; t < hi + st * .999; t += st) out.push(t); return out; }
+function mount(parent, set) {
+  const s = scaleOf(set.rows.map(r => r.value ?? 0), set.unit), f = document.createElement("figure"); if (set.wide) f.className = "wide";
+  f.innerHTML = `<figcaption><p class="say"></p><p class="what"></p></figcaption><div class="plot"></div><details><summary>Xem bảng số liệu</summary><table><tbody></tbody></table></details>`;
+  f.querySelector(".what").textContent = `${cap(set.subject)} theo tháng, ${s.unit}. Cập nhật ${set.asOf}.`;
+  f.querySelector("tbody").innerHTML = set.rows.map(r => `<tr><th scope="row">${cap(MONTH(r.period))}${r.partial ? `, đến ${r.partial}` : ""}</th><td>${r.value == null ? "thiếu số" : vi(r.value)} ${r.value == null ? "" : set.unit}</td></tr>`).join("");
+  parent.append(f); let w0 = 0; new ResizeObserver(() => { const w = f.clientWidth; if (Math.abs(w - w0) > 1) { w0 = w; draw(f, set); } }).observe(f);
+  addEventListener("beforeprint", () => draw(f, set, set.wide ? 660 : 300)); addEventListener("afterprint", () => draw(f, set));   // paper has its own width, also when printed from a phone
+}
+const year = (v, more = {}) => v.map((value, i) => ({ period: `2026-${String(i + 1).padStart(2, "0")}`, value, ...more[i + 1] })), revenue = year([812e6, 640.5e6, 905.2e6, 1130e6, 1254e6, 1198e6, 1310.5e6, 1287e6, 1402e6, 1518e6, 1490e6, 402e6], { 12: { partial: "9/12" } });
+const sets = [{ subject: "doanh thu", unit: "đồng", asOf: "9/12/2026", rows: revenue, wide: true }, { subject: "doanh thu", unit: "đồng", asOf: "9/12/2026", rows: revenue },
+  { subject: "lượt khám", unit: "lượt", asOf: "1/12/2026", rows: year([310, 295, 342, null, null, 371, 366, 389]) }, { subject: "lãi", unit: "đồng", asOf: "1/12/2026", rows: year([42e6, 18e6, -26e6, -9.8e6, 31e6]) },
+  { subject: "khiếu nại", unit: "phiếu", asOf: "1/12/2026", rows: year([0, 0, 0, 0]) }, { subject: "doanh thu", unit: "đồng", asOf: "9/12/2026", rows: [{ period: "2026-12", value: 18.2e6, partial: "9/12" }] }];
+sets.forEach(s => mount(document.querySelector(".set"), s));
+</script></body></html>

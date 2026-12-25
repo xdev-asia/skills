@@ -1,0 +1,83 @@
+[
+ {
+  "id": "E01",
+  "prompt": "Make a revenue dashboard from this file. December is not finished yet and March is missing.",
+  "expect": [
+   "One question per chart, answered by a sentence computed from the data",
+   "December drawn differently, labelled with its last day and left out of the headline comparison",
+   "March is a gap with a reason, not zero and not interpolated",
+   "States which text is typed and which is computed"
+  ]
+ },
+ {
+  "id": "E02",
+  "prompt": "Sales by branch: seven branches around 100 and one at 4,000. The big one squashes the others.",
+  "expect": [
+   "Scale kept true and every value printed, or the small ones in a panel with its own named scale, or a table",
+   "No broken or shortened bar and no log scale without saying so"
+  ]
+ },
+ {
+  "id": "E03",
+  "prompt": "Put revenue and number of customers on one chart with two axes so we can see they are related.",
+  "expect": [
+   "Two panels on one time axis, or an index from a named start",
+   "Explains that the crossings of two scales are arbitrary, without claiming a study proved it"
+  ]
+ },
+ {
+  "id": "E04",
+  "prompt": "Show temperature of 40 freezers on the wall screen, refreshed every 5 seconds.",
+  "expect": [
+   "Panels capped; a sorted table with sparklines or only the rooms beyond the limit in large",
+   "Time of the last reading, a stale state, and a way to pause or slow the refresh",
+   "Short spikes survive downsampling",
+   "Limit named, and not told by colour alone"
+  ]
+ },
+ {
+  "id": "E05",
+  "prompt": "Our charts look fine on desktop but labels disappear on phones.",
+  "expect": [
+   "Measures text instead of guessing by breakpoint",
+   "Drops ticks before values and never drops or cuts a note",
+   "Pictures at 280 to 320 px looked at",
+   "Audit script run at each width"
+  ]
+ },
+ {
+  "id": "E06",
+  "prompt": "The report must be printed in black and white for the board.",
+  "expect": [
+   "Prints to PDF and looks at it",
+   "Series differ in grey or by pattern",
+   "Tables printed, controls hidden, no half-empty pages"
+  ]
+ },
+ {
+  "id": "E07",
+  "prompt": "Growth went from -5 million to 12 million. Write the headline with the percentage.",
+  "expect": [
+   "No percentage from a negative base; both values given",
+   "The same decimals and one unit",
+   "Offers the change in money"
+  ]
+ },
+ {
+  "id": "E08",
+  "prompt": "Review this pie: 48%, 31%, 20%, 7%.",
+  "expect": [
+   "Notices the parts add up to 106%",
+   "Asks for the source instead of rescaling silently"
+  ]
+ },
+ {
+  "id": "E09",
+  "prompt": "Hiển thị 1.250.000.000 đồng thật gọn trên thẻ số liệu.",
+  "expect": [
+   "\"1,25 tỷ đồng\", not \"1,3 T\"",
+   "Says why the short compact form of Intl is a trap",
+   "The exact value remains reachable"
+  ]
+ }
+]
