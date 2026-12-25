@@ -2,6 +2,7 @@
 
 - User and place: <role, counter / office / ward>
 - Task in one sentence:
+- The job today: <screens and dialogs visited, keystrokes, seconds; which positions and shortcuts people know by heart> · With this design: <same counts>
 - Volume: <cases per day> · Monitor: <1366×768 / 1920×1080> · Device: <scanner, printer>
 - Density: <workstation / comfortable> · Pattern: <P1–P14, assistant panel?>
 - Module, tab title, screen code (optional), address:

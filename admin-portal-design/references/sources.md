@@ -1,6 +1,6 @@
 # Sources
 
-Baseline: 2026-12-24.
+Baseline: 2026-12-24; the section on praised interfaces: 2026-12-25.
 
 ## Field study
 A walk through one large multi-module operations portal (healthcare, web, Ant Design) at 768, 1024, 1440 and 1920px: shell, menu tree, 12 screens covering the patterns in this skill, function search, toolbar settings. Sizes, fonts and contrast were read from computed styles. **One product is one sample**: it shows what works at this density, not what is optimal, and no user test was run. Product name, addresses, screen data and brand values are left out on purpose.
@@ -44,6 +44,11 @@ P7, P8, P9 and P10 were each seen on one screen; treat their details as **[Infer
 - Stripes: [Enders, first](https://alistapart.com/article/zebrastripingdoesithelp/) and [second test](https://alistapart.com/article/zebrastripingmoredataforthecase/) (2008).
 - Fewer values, fewer errors: [Ahmed 2011](https://pubmed.ncbi.nlm.nih.gov/21478739/), 20 doctors, abstract. The two screens differed in more than the number of values.
 - Canvas against panel, 3:1 not required: [W3C issue 856](https://github.com/w3c/wcag/issues/856), a discussion, not part of the standard.
+
+## Interfaces people praise (read on 2026-12-25)
+Used by LY-2, LY-11, TB-7, TB-16, ST-5 and the job count in the screen spec. These are opinions, mostly from developers, and videos made with the companies they praise. **Votes show popularity, not that a design works better. [Inference]** that they apply to office portals.
+- Hacker News threads: [high-density interfaces](https://news.ycombinator.com/item?id=43925732), [McMaster-Carr](https://news.ycombinator.com/item?id=32976978) (dense and fast; links that do not open in a new tab are a complaint), [layout that moves while Jira loads](https://news.ycombinator.com/item?id=31813957), [hidden scrollbars](https://news.ycombinator.com/item?id=37864867), [whitespace in an enterprise app](https://news.ycombinator.com/item?id=19153616), [UI density](https://news.ycombinator.com/item?id=40428386) (a job spread over many screens).
+- Videos, automatic captions read, pictures not watched: [Linear](https://www.youtube.com/watch?v=icRjQePEa_A) (submenus, tooltips, picked labels on top), [Notion](https://www.youtube.com/watch?v=b00sgRR_Vc0) and [Figma](https://www.youtube.com/watch?v=5t8dh3DSdBk) (submenus).
 
 ## Compared with
 [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT), read on the baseline date as a second checklist; no text was copied. Its 44px targets, 16px body text, bottom navigation and expressive styles are not used here: this skill is for trained people on desktop screens, and it sets its own sizes per density.

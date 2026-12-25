@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 — 2026-12-25
+
+- From a reading of the interfaces people praise and complain about most: LY-11 (tooltips and submenus on hover) and TB-16 (picked values on top of a long filter); additions to LY-2 (visible scrollbars), TB-7 (the name is a real link) and ST-5 (nothing moves while loading).
+- The screen spec asks how many screens and keystrokes the job takes today; the audit counts them for the most frequent job.
+- Evals E19 and E20.
+- Checked before release: one task (a returns list and form for 200 clerks) written three times with 1.3.0 and three times with this text. None of the three with 1.3.0 named the six points (real link, nothing moves while loading, visible scrollbar, wait before a tooltip, diagonal way to a submenu, picked values on top); all three with this text did. The table row in `SKILL.md` and the job count in the screen spec were not tested on their own. No user test.
+
 ## 1.3.0 — 2026-12-24
 
 - New reference `surfaces.md`: canvas, panel, inset, row and status values for light and dark, rules SF-1 to SF-9, row states that can be combined, and what is known about "eye care" backgrounds and dark mode.
