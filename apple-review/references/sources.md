@@ -32,6 +32,11 @@ Read for the points named here, not in full.
 - [Foundation Models acceptable use](https://developer.apple.com/support/terms/acceptable-use-requirements-for-the-foundation-models-framework): prohibited uses.
 - fastlane deliver source, versions 2.227.1 and 2.243.0: `options.rb` and `upload_metadata.rb`, `phased_release` only.
 
+## Read for version 1.8.0 (2026-12-25)
+
+- React Native start-up race, `EXC_BAD_ACCESS` in 0.88.0 and 0.88.1: https://github.com/react/react-native/issues/60014
+- React Native 0.88.2 release notes: https://github.com/facebook/react-native/releases/tag/v0.88.2
+
 ## Read for version 1.7.2 (2026-12-24)
 Read for the points named here, not in full.
 - [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/): 1.2 (what does not belong on the App Store), 2.5.19, 5.1.2(i).

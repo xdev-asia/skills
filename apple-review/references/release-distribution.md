@@ -33,6 +33,13 @@ Identify target, Team, bundle ID, version/build, entitlements, certificates and 
 
 Xcode Cloud for Apple-centric managed CI; Fastlane for flexible automation including cross-platform pipelines, with macOS runner and Xcode for iOS. CI steps: test → build/archive → validate/sign → upload → processing → beta → human review gate → submit → approved release. Separate production credentials and protect branches/secrets; ASC API .p8 auth is not signing certificate. Never commit secrets. Use least-privilege keys, temporary keychains, protected variables and artifact retention. TestFlight upload does not automatically mean submission; verify build processing, export compliance and selected build. Use manual release if needed. No fixed review SLA; budget rework.
 
+## Checking that a framework upgrade reached the binary
+
+Observed 2026-12 with React Native 0.88 and its prebuilt iOS core: after `react-native` went from 0.88.1 to 0.88.2 in `package.json`, `pod install` finished without an error but left the pod `React-Core-prebuilt` on 0.88.1, as pinned in `Podfile.lock`. The native part of the correction was therefore missing. `pod update React-Core-prebuilt` moved it.
+
+- Compare the versions in `Podfile.lock` with `package.json` in a test, so a half upgrade cannot be released unnoticed.
+- Look into the exported IPA, not only into the lock file: find a symbol that exists only in the corrected version (`nm` on the framework) or the version string.
+
 ## Fastlane metadata pushes and Phased Release
 
 Observed 2026-12: pushing metadata with `deliver` / `upload_to_app_store` (metadata only, screenshots skipped) removed the version's Phased Release setting, and it had to be recreated afterwards through the App Store Connect API (`appStoreVersionPhasedReleases`). The cause is in deliver's source (read 2026-12-24, fastlane 2.227.1 and 2.243.0): `phased_release` defaults to `false`, and with `false` deliver deletes an existing Phased Release. Leaving the option out therefore removes the setting too. Pass `phased_release: true` for every version that should have it; deliver then also creates it if it is missing:
