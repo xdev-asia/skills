@@ -1,6 +1,6 @@
 # admin-portal-design — xDev Agent Skill
 
-Version 1.3.0 · research baseline 2026-12-24. Design, build, audit and standardise dense admin, back-office and operations portals: a shell of three bars and a canvas, one action-bar order, fourteen screen patterns with wireframes, rules for an AI assistant panel, sizes and colour roles, a rule catalogue with IDs and checks, an Ant Design theme, a screen spec and an audit template. Works with any framework and with agents that implement the [Agent Skills format](https://agentskills.io/specification). Written in English; output follows the user's language.
+Version 1.4.0 · research baseline 2026-12-25. Design, build, audit and standardise dense admin, back-office and operations portals: a shell of three bars and a canvas, one action-bar order, fourteen screen patterns with wireframes, rules for an AI assistant panel, sizes and colour roles, a rule catalogue with IDs and checks, an Ant Design theme, a screen spec and an audit template. Works with any framework and with agents that implement the [Agent Skills format](https://agentskills.io/specification). Written in English; output follows the user's language.
 
 ## Install
 Copy the whole `admin-portal-design/` directory into your agent's skill directory (`.claude/skills/` in Claude Code, `.agents/skills/` in a compatible Codex project). No scripts or dependencies.

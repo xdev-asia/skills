@@ -3,8 +3,8 @@ name: admin-portal-design
 description: Use when designing, building, restyling or auditing an internal admin console, back-office or operations portal that people work in all day (ERP, hospital or clinic system, service desk, billing, warehouse, CRM), especially dense multi-module screens with an icon rail, open-function tabs, a page toolbar of commands, long forms, grids and master-detail panels. Also when someone says a portal screen is cluttered, inconsistent between modules, too sparse, hard to scan or slow for expert users; when choosing toolbar button order, control heights, required and read-only field styling, table density, split panels, status colours, the page background, panel and header colours or a dark theme; when designing a booking or shift schedule, a triage or quick-assessment screen, an e-signature queue, or an AI assistant inside a portal; or when standardising many screens into a few layouts. Not for marketing pages or consumer apps.
 metadata:
   author: xdev-asia
-  version: "1.3.0"
-  baseline-date: "2026-12-24"
+  version: "1.4.0"
+  baseline-date: "2026-12-25"
 ---
 
 # Admin and portal design
@@ -113,7 +113,7 @@ A value people must read is never `disabled`. `readOnly` exists only for text in
 ## Workflow
 
 **Design or build a screen**
-1. Fill [assets/screen-spec.md](assets/screen-spec.md): user, task, volume per day, monitor size, commands, fields. Ask only for what changes the pattern.
+1. Fill [assets/screen-spec.md](assets/screen-spec.md): user, task, how many screens and keystrokes the job takes today, volume per day, monitor size, commands, fields. Ask only for what changes the pattern.
 2. Pick the pattern and density. Sort every command into start group, end group, panel or row. Drop the fields nobody needs for this task before making rows tighter: in a study of 20 intensive-care doctors, a screen with 102 relevant values gave fewer errors than one with 1,008.
 3. Lay out at 1366×768 first, then 1920×1080. Budget the height: a 768px monitor leaves about 640px for the page in a normal browser window, so about 520px for the canvas. Extra width goes to the text and table columns; extra height goes to the table. Label and number columns do not stretch.
 4. Reuse the project's components. If several screens need the action bar, filter panel, record header, field row or empty state, build each once as a shared component.
@@ -121,7 +121,7 @@ A value people must read is never `disabled`. `readOnly` exists only for text in
 6. Check against [references/rules.md](references/rules.md), then run it: keyboard only (Shift+Tab under the sticky bars too), the users' own input method, 200% zoom, 320px wide, 1366×768, the longest real text, the largest real table, a failed save, an expired session.
 
 **Audit a portal**
-1. Sample at least one screen per pattern and per module; screenshot at 1440×900 and measure in the browser (computed heights, fonts, colours, unnamed controls). Hide personal data before taking screenshots, and never save or submit.
+1. Sample at least one screen per pattern and per module; for the most frequent job, count the screens and dialogs it passes through; screenshot at 1440×900 and measure in the browser (computed heights, fonts, colours, unnamed controls). Hide personal data before taking screenshots, and never save or submit.
 2. Fill the inventory in [assets/audit-report.md](assets/audit-report.md): pattern, action-bar order, density, states. The differences between rows are the findings.
 3. Rank by the severity scale in the template, then by number of screens affected (write "unknown" if nobody counted). Give the shared component that fixes each one.
 
@@ -145,6 +145,7 @@ On `@xdev-asia/ui`, the `xdev-ui-admin` skill has the matching parts (`ActionBar
 | A canvas colour per department; a green "eye care" page | neutral canvas, the name in the top bar (SF-2, SF-6) |
 | Dark theme made by inverting; panels that melt into the canvas | the dark values, a lighter panel with a line (SF-1, SF-8) |
 | Airy cards, 48px rows and hero numbers on a counter screen | workstation density |
+| Buttons and rows that jump while the page loads; a tooltip for every button the pointer crosses | space kept for what arrives late (ST-5); a wait before the first tooltip (LY-11) |
 | A failed save shown in a message that leaves after a few seconds | a banner that stays until the next save |
 | Enter that ends a Vietnamese or Chinese word also picks the highlighted row | ignore keys while the input method composes (KB-6) |
 | Two people with the same name in a result list, told apart by nothing | two identifiers per row, look-alikes marked in words (TB-13) |
