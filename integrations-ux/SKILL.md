@@ -1,9 +1,9 @@
 ---
 name: integrations-ux
-description: Design, build, audit and fix the Integrations / Connections / Settings area of a B2B, developer or AI-platform console — the screens where an admin connects external systems: model providers and API keys, tools (OpenAPI specs, MCP servers, built-in tools), data sources and DB connections, messaging bots (Telegram, Slack, Teams), publishing accounts, webhooks and triggers, extensions, egress allowlists. Use whenever someone says an integrations, connectors, providers, credentials, API keys, webhooks or "connect your X" screen is confusing, hard to use, cluttered or inconsistent; asks to redesign or review such a page; adds a new integration type, connect dialog, credential form, test-connection, reconnect, disconnect or webhook delivery log; or asks for UX standards for these screens — even if they only say "the Tích hợp page is hard to use" or "make the provider settings nicer".
+description: Design, build, audit and fix the Integrations / Connections / Settings area of a B2B, developer or AI-platform console — the screens where an admin connects external systems, such as model providers and API keys, tools (OpenAPI specs, MCP servers, built-in tools), data sources and DB connections, messaging bots (Telegram, Slack, Teams), publishing accounts, webhooks and triggers, extensions, egress allowlists. Use whenever someone says an integrations, connectors, providers, credentials, API keys, webhooks or "connect your X" screen is confusing, hard to use, cluttered or inconsistent; asks to redesign or review such a page; adds a new integration type, connect dialog, credential form, test-connection, reconnect, disconnect or webhook delivery log; or asks for UX standards for these screens — even if they only say "the Tích hợp page is hard to use" or "make the provider settings nicer".
 metadata:
   author: xdev-asia
-  version: "1.0.0"
+  version: "1.0.1"
   baseline-date: "2026-12-19"
 ---
 
