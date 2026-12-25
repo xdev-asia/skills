@@ -20,7 +20,7 @@ Review: `Use ui-ux-design to review our checkout on a phone. Rank by harm, give 
 - evals/: behaviour regression scenarios
 
 ## Related
-`admin-portal-design` for dense internal portals: its layout, density, action order and surfaces come first there. `adaptive-layout-tablet-foldable` for tablets and foldables. `integrations-ux` for the integrations area of a console. `font-selection` for the fonts of each language.
+`admin-portal-design` for dense internal portals: its layout, density, action order and surfaces come first there. `adaptive-layout-tablet-foldable` for tablets and foldables. `integrations-ux` for the integrations area of a console. `font-selection` for the fonts of each language. `visual-style` for the look: material, pictures, composition and depth.
 
 ## Limits
 Scales, timings and the direction method are conventions, not measured optima. Contrast figures are calculated in sRGB, not measured on a display. No user test was run. Vietnamese law and Vietnamese screen-reading studies were not covered.
