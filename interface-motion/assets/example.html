@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mẫu chuyển động</title>
+<!-- One file, no libraries. Copy the numbered parts you need: 1 tokens, 2 menu, 3 dialog and side panel, 4 accordion, 5 toast, 6 list, 7 changed number, 8 rows that arrive by themselves, 9 sheet that follows the finger. It has no look on purpose: keep the colours, type and shapes of your project. -->
+<style>
+/* 1. Tokens. Time by how far a thing travels; leaving is shorter than arriving; --ease for arriving, --ease-move for leaving and for moving about (it starts from rest). */
+:root{color-scheme:light dark; --press:100ms; --small:150ms; --panel:240ms; --out:.7; --ease:cubic-bezier(.2,.8,.2,1); --ease-move:cubic-bezier(.4,0,.2,1);
+ --bg:light-dark(#f1f4f9,#17191f); --card:light-dark(#fff,#22252c); --ink:light-dark(#1a2030,#eceef3); --soft:light-dark(#566076,#a9b0c0); --line:light-dark(#8a93a6,#6b7489); --act:light-dark(#2841b9,#a9b9ff); --on:light-dark(#fff,#141a3a); --mark:light-dark(#ffe9a8,#5a4500)}
+@media (prefers-reduced-motion:reduce){:root{--panel:120ms;--small:120ms;--far:0px}}       /* fades stay, travel is zero: every distance below is multiplied by --far */
+:root{--go:var(--far,1px)}                                                                  /* 1px, or 0px with reduced motion */
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif} main{max-width:44rem;margin:0 auto;padding:16px;display:grid;gap:16px}
+section{background:var(--card);border-radius:12px;padding:16px} h1{font-size:1.5rem;margin:8px 0 0} h2{font-size:1rem;margin:0 0 8px} p{margin:0 0 8px}
+button{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background-color var(--press),scale var(--press)}
+button:active{scale:.98} button.main{background:var(--act);border-color:var(--act);color:var(--on)} :focus-visible{outline:2px solid var(--act);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){button{transition:background-color var(--press)} button:active{scale:1}}
+
+/* 2-3. Anything that opens: two states and a transition, never @keyframes, so it can turn round half way.
+   Closed state = where it leaves to. @starting-style = where it comes from. The shorter exit is written on the closed state. */
+.menu,dialog{color:inherit;background:var(--card);border:1px solid var(--line);opacity:0;pointer-events:none;
+ transition:opacity calc(var(--t)*var(--out)) linear,translate calc(var(--t)*var(--out)) var(--ease-move),display calc(var(--t)*var(--out)) allow-discrete,overlay calc(var(--t)*var(--out)) allow-discrete}
+.menu:popover-open,dialog[open]{opacity:1;translate:0 0;pointer-events:auto;transition-duration:var(--t);transition-timing-function:linear,var(--ease)}
+.menu{--t:var(--small);inset:auto;margin:4px 0 0;padding:4px;border-radius:8px;translate:0 calc(-6*var(--go));position-area:bottom span-right} .menu button{display:block;width:100%;border:0;text-align:start}
+dialog{--t:var(--panel);width:min(28rem,calc(100vw - 32px));border-radius:12px;padding:16px;translate:0 calc(16*var(--go))}
+dialog.side{margin:0 0 0 auto;width:min(24rem,100vw);height:100dvh;max-height:none;border-width:0 0 0 1px;border-radius:0;translate:100% 0;opacity:1} dialog.side[open]{translate:0 0}
+dialog::backdrop{background:#0a0e1a;opacity:0;pointer-events:none;transition:opacity calc(var(--panel)*var(--out)),display calc(var(--panel)*var(--out)) allow-discrete,overlay calc(var(--panel)*var(--out)) allow-discrete} dialog[open]::backdrop{opacity:.45;pointer-events:auto;transition-duration:var(--panel)}
+@starting-style{.menu:popover-open{opacity:0;translate:0 calc(-6*var(--go))} dialog[open]{opacity:0;translate:0 calc(16*var(--go))} dialog.side[open]{opacity:1;translate:100% 0} dialog[open]::backdrop{opacity:0}}
+@media (prefers-reduced-motion:reduce){dialog.side{translate:0 0;opacity:0} dialog.side[open]{opacity:1} @starting-style{dialog.side[open]{translate:0 0;opacity:0}}}
+
+/* 4. Accordion. Height is laid out on every frame: fine for one short answer, wrong for a long table. */
+.q button{width:100%;text-align:start;border-width:0 0 1px;border-radius:0;padding-inline:0} .a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows calc(var(--panel)*var(--out)) var(--ease),visibility 0s calc(var(--panel)*var(--out))} .a>div{overflow:hidden;min-height:0} .a p{padding:12px 0;margin:0}
+.q button[aria-expanded=true]+.a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--panel) var(--ease),visibility 0s}
+@media (prefers-reduced-motion:reduce){.a,.q button[aria-expanded=true]+.a{transition:none}}
+
+/* 5. Toast */
+.toast{position:fixed;inset:auto 16px 16px;margin-inline:auto;width:fit-content;max-width:calc(100% - 32px);display:flex;gap:16px;align-items:center;padding:4px 4px 4px 16px;border-radius:12px;background:var(--ink);color:var(--card);opacity:0;visibility:hidden;translate:0 calc(16*var(--go));transition:opacity calc(var(--panel)*var(--out)),translate calc(var(--panel)*var(--out)) var(--ease-move),visibility 0s calc(var(--panel)*var(--out))}
+.toast.on{opacity:1;visibility:visible;translate:0 0;transition:opacity var(--panel),translate var(--panel) var(--ease),visibility 0s} .toast button{background:none;border:0;color:inherit;text-decoration:underline}
+
+/* 6. List, 7. number */
+ul{list-style:none;margin:0 0 8px;padding:0} li{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px;border-bottom:1px solid var(--line);background:var(--card)}
+.num{font-size:1.75rem;font-weight:700;font-variant-numeric:tabular-nums;padding:0 4px;border-radius:4px}
+
+/* 9. Sheet */
+#sheet{--t:0ms;margin:auto 0 0;width:100%;max-width:none;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:0 16px 24px;opacity:1;translate:none;pointer-events:auto;transition:none;touch-action:none;user-select:none} #sheet::backdrop{transition:none;opacity:var(--dim,0)} #sheet.going{pointer-events:none} #sheet.going::backdrop{pointer-events:none}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:12px auto}
+</style></head><body><main>
+<h1>Mẫu chuyển động</h1>
+<section><h2>Mở và đóng</h2><p>Bấm nhanh hai lần: hộp quay lại từ đúng chỗ đang đứng.</p>
+ <button id="menuBtn" popovertarget="menu" style="anchor-name:--m">Tài khoản</button> <button id="dlgBtn">Thêm người</button> <button id="sideBtn">Chi tiết</button> <button id="sheetBtn">Tấm kéo</button>
+ <div class="menu" id="menu" popover style="position-anchor:--m"><button>Hồ sơ</button><button>Đăng xuất</button></div></section>
+<section class="q"><h2>Hỏi đáp</h2><button id="q1" aria-expanded="false" aria-controls="a1">Bao lâu thì nhận được hàng?</button><div class="a" id="a1"><div><p>Trong thành phố: 1 đến 2 ngày. Tỉnh khác: 3 đến 5 ngày.</p></div></div></section>
+<section><h2>Đơn đang chờ: <span class="num" id="count">3</span></h2><p><button id="feed" aria-pressed="false">Tự nhận đơn mới</button> <button id="more" class="main" hidden></button></p><ul id="list"></ul><button id="add">Thêm đơn</button></section></main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Thêm người</h2><p>Nội dung hộp thoại.</p><button class="main" data-close>Lưu</button></dialog>
+<dialog id="side" class="side" aria-labelledby="st"><h2 id="st">Chi tiết</h2><p>Trượt vào từ cạnh nó thuộc về.</p><button data-close>Đóng</button></dialog>
+<dialog id="sheet" aria-labelledby="ht"><div class="grab"></div><h2 id="ht">Kéo xuống để đóng</h2><p>Hoặc bấm nút.</p><button id="sheetX">Đóng</button></dialog>
+<div class="toast" id="toast"><span id="toastText" role="status"></span><button id="undo">Hoàn tác</button></div>
+<script>
+const $ = (id) => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)"), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), time = (n) => parseFloat(css(n)) * (css(n).endsWith("ms") ? 1 : 1000);
+
+/* 3. State changes on the click; the transition only shows it. No "isAnimating", no waiting for transitionend. */
+const flip = (d) => d.open ? d.close() : d.showModal();
+$("dlgBtn").onclick = () => flip($("dlg")); $("sideBtn").onclick = () => flip($("side"));
+document.querySelectorAll("[data-close]").forEach((b) => b.onclick = () => b.closest("dialog").close());
+$("q1").onclick = (e) => e.currentTarget.setAttribute("aria-expanded", e.currentTarget.getAttribute("aria-expanded") !== "true");
+
+/* 5. Toast: one at a time, the timer stops while someone is on it */
+let toastTimer, undoing; const hold = () => clearTimeout(toastTimer), run = () => { hold(); toastTimer = setTimeout(() => $("toast").classList.remove("on"), 8000); };
+function toast(text, undo) { $("toastText").textContent = text; undoing = undo; $("undo").hidden = !undo; $("toast").classList.add("on"); run(); }
+$("toast").onpointerenter = $("toast").onfocusin = hold; $("toast").onpointerleave = $("toast").onfocusout = run; $("undo").onclick = () => { undoing?.(); undoing = null; $("toast").classList.remove("on"); };
+
+/* 6. Every change to a list goes through relayout(): measure where things ARE (also half way through a move), change, then travel home together. */
+const moving = new WeakMap();
+function relayout(list, change) {
+  const was = new Map([...list.children].map((e) => [e, e.getBoundingClientRect()])); change();
+  for (const e of list.children) moving.get(e)?.cancel();
+  if (calm.matches) return;
+  for (const e of list.children) {
+    const a = was.get(e), b = e.getBoundingClientRect(); let k;
+    if (!a) k = [{ opacity: 0 }, { opacity: 1 }]; else { const x = a.left - b.left, y = a.top - b.top; if (Math.abs(x) + Math.abs(y) < 1) continue; k = [{ transform: `translate(${x}px,${y}px)` }, { transform: "none" }]; }
+    moving.set(e, e.animate(k, { duration: time("--panel"), easing: css("--ease-move") }));
+  }
+}
+/* 7. The new value is there at once; only its ground fades. Counting up shows numbers that were never true. */
+function setNumber(el, v) { v = String(v); if (el.textContent === v) return; el.textContent = v; el.animate([{ backgroundColor: css("--mark") }, { backgroundColor: "transparent" }], { duration: 1500, easing: "ease-in" }); }
+let n = 0; const row = () => { const li = document.createElement("li"); li.innerHTML = `<span>Đơn ${++n}</span>`; const b = document.createElement("button"); b.textContent = "Xoá"; b.setAttribute("aria-label", "Xoá đơn " + n); b.onclick = () => drop(li); li.append(b); return li; };
+const total = () => setNumber($("count"), $("list").children.length + held.length);
+function drop(li) { const next = li.nextSibling, name = li.firstChild.textContent, to = (li.nextElementSibling || li.previousElementSibling)?.querySelector("button") || $("add"); relayout($("list"), () => li.remove()); total(); to.focus({ preventScroll: true }); toast("Đã xoá " + name, () => { relayout($("list"), () => $("list").insertBefore(li, next?.isConnected ? next : null)); total(); li.querySelector("button").focus({ preventScroll: true }); }); }
+$("list").append(row(), row(), row()); $("add").onclick = () => { relayout($("list"), () => $("list").prepend(row())); total(); };
+
+/* 8. New rows wait while someone is about to press, reads further down, uses the keyboard in the list or has a box open; a button counts them. */
+let pressed = false, moved = -Infinity; const held = [], list = $("list");
+const busy = () => pressed || performance.now() - moved < 10000 || list.getBoundingClientRect().top < 0 || !!document.querySelector("dialog[open]") || !!list.querySelector(":focus-visible");
+function arrive(li) { held.push(li); let_in(); total(); }
+function let_in(asked) { if (held.length && (asked || !busy())) { const rows = held.splice(0); relayout(list, () => rows.forEach((r) => list.prepend(r))); rows.forEach((r) => r.animate([{ backgroundColor: css("--mark") }, {}], { duration: 1500, easing: "ease-in" })); } $("more").hidden = !held.length; $("more").textContent = held.length + " đơn mới"; }
+list.onpointermove = (e) => { if (e.pointerType === "mouse") moved = performance.now(); }; list.onpointerleave = () => { moved = -Infinity; }; list.onpointerdown = () => { pressed = true; }; addEventListener("pointerup", () => { pressed = false; }); addEventListener("pointercancel", () => { pressed = false; });
+$("more").onclick = () => { let_in(true); list.scrollIntoView({ block: "nearest" }); }; setInterval(let_in, 1000);      // released by the clock, never in the middle of a click
+let feed; $("feed").onclick = (e) => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "Dừng nhận đơn mới" : "Tự nhận đơn mới"; clearInterval(feed); if (on) feed = setInterval(() => arrive(row()), 3000); };
+
+/* 9. Follows the finger 1:1, then a spring without bounce takes over with the finger's own speed. 6.6 / w = seconds to 99%. */
+class Spring { constructor(draw) { this.draw = draw; this.x = this.v = this.goal = 0; }
+  to(goal, w, v = this.v, done) { Object.assign(this, { goal, w, v, done }); if (calm.matches) { this.x = goal; return this.end(); } if (!this.raf) { this.t = performance.now(); this.raf = requestAnimationFrame((t) => this.step(t)); } }
+  step(t) { const h = clamp((t - this.t) / 1000, 0, .05), d = this.x - this.goal, c = this.v + this.w * d, e = Math.exp(-this.w * h); this.t = t; this.x = this.goal + (d + c * h) * e; this.v = (this.v - this.w * c * h) * e;
+    if (Math.abs(this.x - this.goal) < .4 && Math.abs(this.v) < 10) { this.x = this.goal; this.end(); } else { this.draw(this.x); this.raf = requestAnimationFrame((u) => this.step(u)); } }
+  end() { cancelAnimationFrame(this.raf); this.raf = 0; this.v = 0; const f = this.done; this.done = null; this.draw(this.x); f?.(); }
+  hold() { cancelAnimationFrame(this.raf); this.raf = 0; this.v = 0; this.done = null; } set(x) { this.hold(); this.x = x; this.draw(x); } }
+const sheet = $("sheet"), H = () => sheet.offsetHeight || 1, pull = new Spring((y) => { sheet.style.transform = `translateY(${y}px)`; sheet.style.setProperty("--dim", .45 * clamp(1 - y / H(), 0, 1)); });
+function openSheet() { const fresh = !sheet.open; if (fresh) { sheet.showModal(); pull.set(H()); } sheet.classList.remove("going"); pull.to(0, 22, fresh ? 0 : pull.v); }
+function closeSheet(v = pull.v) { sheet.classList.add("going"); pull.to(H(), 28, v, () => sheet.close()); }
+$("sheetBtn").onclick = () => sheet.open && !sheet.classList.contains("going") ? closeSheet() : openSheet(); $("sheetX").onclick = () => closeSheet(); sheet.oncancel = (e) => { e.preventDefault(); closeSheet(); };
+let g = null; const speed = (t) => { const a = g.p.find((q) => t - q[1] <= 80), b = g.p.at(-1); return a && b[1] - a[1] > 4 ? clamp((b[0] - a[0]) / (b[1] - a[1]) * 1000, -4000, 4000) : 0; };   // px/s over the last 80 ms
+sheet.onpointerdown = (e) => { if (e.button || e.target.closest("button")) return; g = { y0: e.clientY, from: pull.x, on: false, p: [[e.clientY, e.timeStamp]] }; pull.hold(); sheet.classList.remove("going"); sheet.setPointerCapture(e.pointerId); };
+sheet.onpointermove = (e) => { if (!g) return; if (!g.on) { if (Math.abs(e.clientY - g.y0) < 8) return; g.on = true; g.y0 = e.clientY; } g.p.push([e.clientY, e.timeStamp]); const d = g.from + e.clientY - g.y0; pull.set(d < 0 ? -32 * (1 - Math.exp(d / 90)) : d); };
+sheet.onpointerup = sheet.onpointercancel = (e) => { if (!g) return; const v = g.on && e.type === "pointerup" ? speed(e.timeStamp) : 0; g = null; if (v > 500 || (pull.x > H() * .4 && v > -200)) closeSheet(v); else pull.to(0, 22, v); };
+</script></body></html>

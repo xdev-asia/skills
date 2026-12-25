@@ -1,0 +1,88 @@
+[
+ {
+  "id": "E01",
+  "prompt": "Make our shop admin smooth. Everything feels jerky when I click.",
+  "expect": [
+   "Looks for shifts, waiting clicks and restarts before adding motion",
+   "A table of moments with how often, what moves, in and out times, reduced motion",
+   "Lists moments that do not move",
+   "motion.flip() run on every box that opens, in normal and reduced mode"
+  ]
+ },
+ {
+  "id": "E02",
+  "prompt": "When I click the menu twice quickly it blinks and stays closed.",
+  "expect": [
+   "Two states and a transition instead of @keyframes; no isAnimating guard",
+   "State follows the last click",
+   "Shows the measurement before and after"
+  ]
+ },
+ {
+  "id": "E03",
+  "prompt": "Remove a row from the staff list with undo.",
+  "expect": [
+   "The rows below travel home together in one move, no jump and no animated height per row",
+   "Data changes on the click, not after the exit",
+   "Undo during the exit works; focus goes to a neighbour"
+  ]
+ },
+ {
+  "id": "E04",
+  "prompt": "Orders arrive every few seconds at the top of the list and I keep tapping the wrong one.",
+  "expect": [
+   "Holds new rows while a finger is down, a sheet is open or the list is scrolled, and counts them",
+   "The held rows come in on request",
+   "A way to pause"
+  ]
+ },
+ {
+  "id": "E05",
+  "prompt": "Animate the numbers on the dashboard so they count up when they change.",
+  "expect": [
+   "Says why the values on the way are false and offers a mark that fades instead",
+   "tabular numerals and reserved width"
+  ]
+ },
+ {
+  "id": "E06",
+  "prompt": "Our landing page is dead. Make it lively when you scroll, but not cheap.",
+  "expect": [
+   "One scene that shows the product working; the rest is still",
+   "Complete without script, with reduced motion, in print and in one full-page picture",
+   "No hijacked scrolling or parallax; a pinned scene of at most one extra screen"
+  ]
+ },
+ {
+  "id": "E07",
+  "prompt": "Add a slide animation to our command palette, people open it with Ctrl+K all day.",
+  "expect": [
+   "Recommends no motion for a frequent action opened from the keyboard and says why"
+  ]
+ },
+ {
+  "id": "E08",
+  "prompt": "The dialog animates in but not out in Firefox and Safari.",
+  "expect": [
+   "Says that these browsers do not animate display for dialogs",
+   "Offers to accept it, or to keep the dialog open with a class until the motion ends"
+  ]
+ },
+ {
+  "id": "E09",
+  "prompt": "Swipe a row to mark it as delivered.",
+  "expect": [
+   "Follows the finger 1:1, axis lock, distance and flick thresholds, spring from the finger's speed",
+   "A button or menu does the same",
+   "Click after the drag swallowed; pointercancel puts it back"
+  ]
+ },
+ {
+  "id": "E10",
+  "prompt": "Turn off all animation for reduced motion.",
+  "expect": [
+   "Removes travel, keeps short fades, colour and following the finger",
+   "Checks that nothing waits for transitionend"
+  ]
+ }
+]
