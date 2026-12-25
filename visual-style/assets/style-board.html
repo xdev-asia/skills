@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Style board: one message, nine materials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Nunito:wght@500..900&display=swap" rel="stylesheet">
+<style>
+/* The same words, object and button nine times. Only material and composition change. Compare; do not copy. */
+*{box-sizing:border-box}body{margin:0;padding:32px;background:#e9e9ea;color:#1c1c1f;font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+header{max-width:70ch;margin:0 0 24px}header h1{font-size:28px;line-height:1.2;margin:0 0 8px}header p{margin:0}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px 24px}
+figure{margin:0;min-width:0}figcaption{padding-top:12px}figcaption b{display:block;font-size:18px}
+.s{position:relative;isolation:isolate;overflow:hidden;height:440px;padding:28px;display:flex;flex-direction:column;align-items:flex-start;container-type:inline-size}
+.s h2,.s p{margin:0}.s h2{text-wrap:balance}.s svg{display:block}.s button{font:inherit;cursor:pointer;border:0;min-height:44px;padding:0 20px}
+.s button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* 1 Poster: flat ink, one cropped shape, type as the picture */
+.poster{background:oklch(.66 .19 38);color:oklch(.2 .04 38);font-family:Archivo,sans-serif}
+.poster h2{font-weight:900;font-stretch:70%;font-size:76px;line-height:.86;letter-spacing:-.01em;text-transform:uppercase}
+.poster svg{position:absolute;z-index:-1;width:390px;right:-90px;bottom:-96px}
+.poster p{margin-top:auto;max-width:15ch;font-weight:600;line-height:1.3}.poster button{background:oklch(.2 .04 38);color:oklch(.96 .02 38);margin-top:14px;font-weight:700}
+
+/* 2 Editorial: the picture and the text column share a grid; hairlines, serif, air on one side only */
+.editorial{background:#fff;color:oklch(.22 .01 60);font-family:Newsreader,serif;padding:0;display:grid;grid-template-columns:5fr 6fr}
+.editorial .pic{height:100%;width:100%;overflow:hidden;background:linear-gradient(200deg,oklch(.8 .025 70),oklch(.56 .04 50))}.editorial .pic svg{width:300px;margin:178px 0 0 -96px}
+.editorial .txt{padding:28px 24px;display:flex;flex-direction:column;height:100%}.editorial h2{font-weight:400;font-size:42px;line-height:1.04;letter-spacing:-.015em}
+.editorial p{margin-top:auto;padding-top:12px;border-top:1px solid;font-size:17px;line-height:1.4}.editorial button{align-self:flex-start;background:none;color:inherit;padding:0;margin-top:8px;font-style:italic;font-size:18px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* 3 Catalogue: the object on an even ground does the selling; words are captions */
+.catalogue{background:oklch(.955 .004 90);color:oklch(.25 .005 90);font-family:"IBM Plex Sans",sans-serif;font-size:14px;padding:20px}
+.catalogue svg{width:min(290px,78cqw);margin:22px auto auto}.catalogue .row{display:flex;justify-content:space-between;align-items:end;gap:16px;width:100%}
+.catalogue h2{font-size:16px;font-weight:600;line-height:1.35;max-width:18ch}.catalogue p{color:oklch(.45 .005 90)}.catalogue button{background:oklch(.25 .005 90);color:#fff;font-weight:600;white-space:nowrap}
+
+/* 4 Lit: one light from above; the thing itself floats, the page stays quiet */
+.lit{background:linear-gradient(in oklab 180deg,oklch(.985 .006 250),oklch(.925 .028 255));color:oklch(.24 .04 262);font-family:Archivo,sans-serif;align-items:center;text-align:center;border-radius:18px}
+.lit h2{font-size:34px;font-weight:650;line-height:1.1;letter-spacing:-.022em}.lit>p{margin-top:8px;color:oklch(.45 .035 262)}
+.lit button{margin-top:16px;border-radius:10px;font-weight:600;color:#fff;background:linear-gradient(oklch(.56 .19 262),oklch(.49 .2 262));box-shadow:inset 0 1px 0 oklch(1 0 0/.28),0 1px 2px oklch(.3 .1 262/.4),0 6px 14px -4px oklch(.45 .18 262/.45)}
+.lit .card{position:absolute;left:36px;right:36px;top:212px;padding:18px 18px 40px;background:#fff;border-radius:16px;text-align:left;box-shadow:0 0 0 1px oklch(.4 .06 262/.08),0 2px 4px oklch(.4 .06 262/.06),0 12px 24px -6px oklch(.4 .06 262/.14),0 32px 56px -12px oklch(.4 .08 262/.24)}
+.lit .card p{margin-top:16px;padding-top:12px;border-top:1px solid oklch(.92 .012 262);display:flex;justify-content:space-between;color:oklch(.45 .035 262)}.lit .days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.lit .days span{padding:8px 0;border-radius:8px;text-align:center;font-size:14px;background:oklch(.965 .01 262)}.lit .days .on{background:oklch(.93 .05 262);color:oklch(.38 .17 262);font-weight:650}
+
+/* 5 Soft: thick, round, pressable; colour comes in large friendly pieces */
+.soft{background:oklch(.93 .055 165);color:oklch(.3 .06 170);font-family:Nunito,sans-serif;border-radius:32px;align-items:center;text-align:center}
+.soft svg{width:290px;margin-top:-8px}.soft h2{font-weight:900;font-size:36px;line-height:1.08;margin-top:8px}.soft p{font-weight:700;margin-top:6px}
+.soft button{margin-top:auto;width:100%;min-height:56px;border-radius:20px;font-weight:900;font-size:19px;background:oklch(.8 .15 80);color:oklch(.3 .07 70);box-shadow:inset 0 -5px 0 oklch(.68 .15 70)}.soft button:active{transform:translateY(2px);box-shadow:inset 0 -3px 0 oklch(.68 .15 70)}
+
+/* 6 Instrument: every line is a reading; colour only where something is live */
+.instrument{background:oklch(.2 .012 230);color:oklch(.86 .01 230);font-family:"IBM Plex Mono",monospace;font-size:13px;padding:0;border-radius:4px}
+.instrument>*{padding:12px 16px;width:100%;border-bottom:1px solid oklch(.32 .015 230)}.instrument h2{line-height:1.4;font-size:17px;font-weight:500;color:oklch(.96 .005 230)}
+.instrument .big{font-size:76px;line-height:1;letter-spacing:-.05em;color:oklch(.85 .15 85);font-variant-numeric:tabular-nums}.instrument .big small{font-size:18px;letter-spacing:0;color:oklch(.7 .01 230)}
+.instrument svg{width:100%;height:112px;padding:0}.instrument .row{display:flex;justify-content:space-between}.instrument .last{border:0;margin-top:auto}.instrument button{width:100%;background:oklch(.85 .15 85);color:oklch(.2 .03 85);border-radius:2px;font-weight:500}
+
+/* 7 Crafted: a worked surface; line drawing, ornament with a rule behind it, two inks */
+.crafted{background:oklch(.93 .028 85);color:oklch(.33 .07 30);font-family:Newsreader,serif;align-items:center;text-align:center;padding:36px}
+.crafted::before{content:"";position:absolute;inset:12px;border:1px solid;outline:3px double;outline-offset:3px;z-index:-1}
+.crafted::after{content:"";position:absolute;inset:0;z-index:-2;opacity:.34;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.crafted svg{width:230px;margin-top:8px}.crafted h2{font-weight:500;font-size:36px;line-height:1.05;margin-top:10px}.crafted p{font-style:italic;font-size:18px;margin-top:6px}.crafted button{margin-top:auto;background:oklch(.33 .07 30);color:oklch(.95 .025 85);font-size:17px;padding:0 26px}
+
+/* 8 Civic: nothing to admire, nothing to miss */
+.civic{background:#fff;color:#0b0c0c;font-family:"IBM Plex Sans",sans-serif;font-size:19px;padding:0}
+.civic .top{background:oklch(.36 .1 255);color:#fff;width:100%;padding:12px 24px;font-weight:600}.civic .in{padding:22px 24px 24px}.civic h2{font-size:32px;line-height:1.15;margin-bottom:12px}
+.civic ul{margin:12px 0 20px;padding-left:22px}.civic button{background:oklch(.48 .12 150);color:#fff;font-weight:600;box-shadow:0 2px 0 oklch(.3 .08 150)}
+
+/* 9 Atmosphere: a place fills the frame; one panel, solid enough to read on */
+.atmos{color:#fff;font-family:Archivo,sans-serif;background:radial-gradient(in oklab 60% 46% at 62% 40%,oklch(.86 .15 75),oklch(.6 .19 40) 38%,oklch(.32 .11 25) 72%,oklch(.17 .04 20));padding:20px}
+.atmos svg{position:absolute;z-index:-1;width:340px;right:-6px;top:40px}.atmos .panel{margin-top:auto;width:100%;padding:18px 20px;border-radius:14px;background:oklch(.2 .04 25/.78);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 0 0 1px oklch(1 0 0/.16)}
+.atmos h2{font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-.01em}.atmos p{margin:6px 0 14px}.atmos button{background:#fff;color:oklch(.25 .05 25);border-radius:8px;font-weight:650}
+@media (prefers-reduced-transparency:reduce){.atmos .panel{background:oklch(.2 .04 25);backdrop-filter:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#f3ede3"/><stop offset=".45" stop-color="#cfc3b2"/><stop offset="1" stop-color="#7d6f5f"/></linearGradient><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#6b5d4e"/><stop offset="1" stop-color="#cbbfae"/></linearGradient><radialGradient id="g3"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<symbol id="lit" viewBox="0 0 300 200"><ellipse cx="162" cy="176" rx="128" ry="18" fill="url(#g3)"/><path d="M20 58c4 66 52 106 100 110h60c48-4 96-44 100-110z" fill="url(#g1)"/><path d="M34 98c40 14 190 16 232 0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/><path d="M118 166h64l-5 14h-54z" fill="#8d7e6c"/><ellipse cx="150" cy="58" rx="130" ry="30" fill="#e9e1d4"/><ellipse cx="150" cy="60" rx="121" ry="25" fill="url(#g2)"/></symbol>
+</defs></svg>
+<header><h1>One message, nine materials</h1><p>The words, the bowl and the button are the same in every frame. Point at the two that feel closest to the subject, then say what is wrong with each.</p></header>
+<div class="board">
+<figure><div class="s poster"><h2>Throw your first bowl</h2><p>Two hours at the wheel. Clay and firing included.</p><button>Book a seat</button><svg viewBox="0 0 300 200" aria-hidden="true"><path d="M10 50h280c0 84-60 128-104 132h-72C70 178 10 134 10 50z" fill="oklch(.93 .05 85)"/><path d="M10 50h280c0 9-2 21-5 31H15c-3-10-5-22-5-31z" fill="oklch(.2 .04 38)"/></svg></div><figcaption><b>Poster</b>Events, food, campaigns. Weak with long text or many equal items.</figcaption></figure>
+<figure><div class="s editorial"><div class="pic"><svg viewBox="0 0 300 200" aria-hidden="true"><use href="#lit"/></svg></div><div class="txt"><h2>Throw your first bowl</h2><p>Two hours at the wheel. Clay and firing included.</p><button>Book a seat</button></div></div><figcaption><b>Editorial</b>Stories, places, people, culture. Needs real photographs of one hand.</figcaption></figure>
+<figure><div class="s catalogue"><svg viewBox="0 0 300 200" aria-hidden="true"><use href="#lit"/></svg><div class="row"><div><h2>Throw your first bowl</h2><p>Two hours. Clay and firing included.</p></div><button>Book a seat</button></div></div><figcaption><b>Catalogue</b>Goods people compare by looking. Needs every item shot the same way.</figcaption></figure>
+<figure><div class="s lit"><h2>Throw your first bowl</h2><p>Two hours at the wheel. Clay and firing included.</p><button>Book a seat</button><div class="card"><b>Pick a day</b><div class="days"><span>Thu 7</span><span class="on">Sat 9</span><span>Sun 10</span><span>Wed 13</span></div><p><span>Sat 9, 14:00</span><b>3 seats left</b></p><p><span>Sat 9, 17:00</span><b>Full</b></p></div></div><figcaption><b>Lit</b>Software whose own screen is the picture. Weak when there is no real screen to show.</figcaption></figure>
+<figure><div class="s soft"><svg viewBox="0 0 300 200" aria-hidden="true"><path d="M24 62h252c0 78-52 118-96 118h-60C76 180 24 140 24 62z" fill="oklch(.66 .13 30)"/><rect x="10" y="40" width="280" height="38" rx="19" fill="oklch(.76 .12 34)"/><circle cx="116" cy="118" r="8" fill="oklch(.3 .06 30)"/><circle cx="184" cy="118" r="8" fill="oklch(.3 .06 30)"/><path d="M134 134q16 14 32 0" fill="none" stroke="oklch(.3 .06 30)" stroke-width="7" stroke-linecap="round"/></svg><h2>Throw your first bowl</h2><p>Two hours. Clay and firing included.</p><button>Book a seat</button></div><figcaption><b>Soft</b>Children, habits, learning, food. Wrong for bad news and dense work.</figcaption></figure>
+<figure><div class="s instrument"><h2>Throw your first bowl</h2><div class="big">1,240<small> °C</small></div><svg viewBox="0 0 400 112" preserveAspectRatio="none" aria-hidden="true"><g stroke="oklch(.32 .015 230)" vector-effect="non-scaling-stroke"><path d="M0 28h400M0 56h400M0 84h400M100 0v112M200 0v112M300 0v112"/></g><path d="M0 106 90 84 150 60 210 22 236 14 262 14 310 58 400 100" fill="none" stroke="oklch(.85 .15 85)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="row"><span>AT THE WHEEL</span><span>2 h 00</span></div><div class="row"><span>CLAY, FIRING</span><span>INCLUDED</span></div><div class="last"><button>Book a seat</button></div></div><figcaption><b>Instrument</b>Technical goods, monitoring, sport. Needs true readings, never decoration made of numbers.</figcaption></figure>
+<figure><div class="s crafted"><svg viewBox="0 0 300 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><ellipse cx="150" cy="54" rx="126" ry="26"/><ellipse cx="150" cy="56" rx="114" ry="19" stroke-width="1.5"/><path d="M24 54c4 70 52 108 98 112h56c46-4 94-42 98-112M122 166l-4 14h64l-4-14"/><path stroke-width="1.6" d="M206 96c-4 28-18 48-34 62M220 92c-4 30-20 52-38 66M234 88c-4 32-22 58-42 70M247 82c-4 34-22 62-46 76M259 74c-4 34-20 62-40 78M50 94c30 10 90 12 130 9M58 110c28 8 80 10 116 7"/></svg><h2>Throw your first bowl</h2><p>Two hours at the wheel. Clay and firing included.</p><button>Book a seat</button></div><figcaption><b>Crafted</b>Things made by hand, heritage, gifts. Turns into costume when the maker is a factory.</figcaption></figure>
+<figure><div class="s civic"><div class="top">Pottery classes</div><div class="in"><h2>Throw your first bowl</h2><p>The class takes 2 hours. The price includes:</p><ul><li>clay</li><li>firing</li></ul><button>Book a seat</button></div></div><figcaption><b>Civic</b>Public services, health, money in trouble. Dull for something people buy for joy.</figcaption></figure>
+<figure><div class="s atmos"><svg viewBox="0 0 300 200" aria-hidden="true"><path d="M20 58c4 66 52 106 100 110h60c48-4 96-44 100-110z" fill="oklch(.2 .05 25)"/><ellipse cx="150" cy="58" rx="130" ry="26" fill="oklch(.34 .1 30)"/><path d="M21 62c18 24 240 24 258 0" fill="none" stroke="oklch(.92 .13 80)" stroke-width="2.5"/></svg><div class="panel"><h2>Throw your first bowl</h2><p>Two hours at the wheel. Clay and firing included.</p><button>Book a seat</button></div></div><figcaption><b>Atmosphere</b>Travel, music, nights out. Needs one strong picture; text sits on a panel, never on the picture.</figcaption></figure>
+</div></body></html>
