@@ -1,4 +1,6 @@
 # Changelog
+## 1.8.2 — 2026-12-26
+Two lessons from one React Native app. Release and distribution: a 500 from App Store Connect during a screenshot push leaves fastlane waiting for up to 20 minutes with an incomplete set; stop, read back, push again, and submit only after the read-back. Risk matrix: a section on putting an existing web chat page, where an AI answers, into an app. No evaluation run for this change.
 ## 1.8.1 — 2026-12-25
 More lessons from the React Native app of 1.8.0, written down when its next build went to review. Playbook step 3a: prove or clear a suspected start-up race by forcing it on two builds, compare the launch with the last approved build from version control, look at the first screen and not only at the process, and keep the push library out of a signed-out launch. Step 6: a rejected version without In-App Purchases could be sent back through the public API alone, with two calls in a fixed order. These are observations from one app, the launch ones on simulators only; App Review's answer to that build is not known yet. The App Review Guidelines were not re-read and no evaluation case was run for this change.
 ## 1.8.0 — 2026-12-25

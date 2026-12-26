@@ -95,3 +95,15 @@ Observed 2026-12 while preparing an update that takes an AI assistant and its ta
 - **The old version stays installed:** keep its servers, consent text and policy working until nobody uses it. [Inference]
 - **Data the feature stored is still there (5.1.1(v)):** if the new app no longer calls that server, deleting the account no longer deletes that data. Before you submit, have the backend delete from that server too, or purge it. A manual step is acceptable to Apple if the person starts deletion in the app, is told how long it takes and gets a confirmation when it is done; name who does it. Outside highly regulated industries, do not make people call, email or open a support chat to get their data deleted (App Review Help, 5.1.1(v) account deletion, read 2026-12-24). Make the policy and the review notes say how it really works. [Inference] on how a reviewer would read leftover data.
 - **Sweeping sentences break first (2.3.1):** "no scores" or "no AI" must hold on every screen. Search the code for the exception before sending. In this case the draft notes said "no scores" while one screen still showed a table of 0–100 values; the fix was to say what is not scored and what those numbers are.
+
+## A web chat page inside the app
+
+From adding one company's existing website chat (an AI answers) to a React Native app, 2026-12-26; not yet reviewed by Apple.
+
+- **Ask before the page loads, not before the first message.** Loading the page already sends the IP address and may create a visitor record. Keep the web view out of the tree until the person agrees; a test can assert that no web view is rendered. (5.1.2(i))
+- **Name the company behind the AI.** "A third party" is a placeholder until the operator answers; also ask how long chats are kept and who reads them. (5.1.2(i), 5.1.1(i))
+- **Press every control of the page inside the app.** A chat widget made for an `<iframe>` reports "close" to its parent window. As the top page it talks to itself, so its close button does nothing. Listen for that message in an injected script and close the screen. (2.1(a))
+- **Add what the page lacks:** a report button in the app's own header, and a way to withdraw consent. (1.2, 5.1.2(i))
+- **Decide where links in an answer go.** Pages that sell digital goods for money should not open from the app. (3.1.1)
+- **Clear the web view's storage when another account signs in;** otherwise the next person on the device reads the last chat.
+- **Try the keyboard with a local mock page** when the chat server is a production system and test messages would reach real staff.
