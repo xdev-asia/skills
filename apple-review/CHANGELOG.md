@@ -1,4 +1,10 @@
 # Changelog
+## 1.8.5 — 2026-12-26
+One lesson from one app, in release and distribution: replacing the build and its letter while the version waits for review, and what to say when a build brings back something an earlier letter said was absent. App Review's answer is not known yet. The Guidelines were not re-read and no evaluation was run for this change.
+## 1.8.4 — 2026-12-26
+Two additions to the section on a web chat page in an app, from the same app, seen on simulators only: pin both consent answers under the text, and what the keyboard of a floating chat does to the page behind it. Not reviewed by Apple; the Guidelines were not re-read and no evaluation was run for this change.
+## 1.8.3 — 2026-12-26
+One lesson from one app, in release and distribution: an attachment can be added while the version is waiting for review, without withdrawing it; how to read it back, and which build the letter must describe. No evaluation run for this change.
 ## 1.8.2 — 2026-12-26
 Two lessons from one React Native app. Release and distribution: a 500 from App Store Connect during a screenshot push leaves fastlane waiting for up to 20 minutes with an incomplete set; stop, read back, push again, and submit only after the read-back. Risk matrix: a section on putting an existing web chat page, where an AI answers, into an app. No evaluation run for this change.
 ## 1.8.1 — 2026-12-25
