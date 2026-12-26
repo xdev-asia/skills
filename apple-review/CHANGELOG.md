@@ -1,4 +1,6 @@
 # Changelog
+## 1.8.4 — 2026-12-26
+Two additions to the section on a web chat page in an app, from the same app, seen on simulators only: pin both consent answers under the text, and what the keyboard of a floating chat does to the page behind it. Not reviewed by Apple; the Guidelines were not re-read and no evaluation was run for this change.
 ## 1.8.3 — 2026-12-26
 One lesson from one app, in release and distribution: an attachment can be added while the version is waiting for review, without withdrawing it; how to read it back, and which build the letter must describe. No evaluation run for this change.
 ## 1.8.2 — 2026-12-26

@@ -107,3 +107,5 @@ From adding one company's existing website chat (an AI answers) to a React Nativ
 - **Decide where links in an answer go.** Pages that sell digital goods for money should not open from the app. (3.1.1)
 - **Clear the web view's storage when another account signs in;** otherwise the next person on the device reads the last chat.
 - **Try the keyboard with a local mock page** when the chat server is a production system and test messages would reach real staff.
+- **Keep both answers in sight.** Let only the consent text scroll and pin "Agree" and "Do not agree" under it. On a closed iPhone Duo simulator the longer text pushed "Do not agree" below the edge while "Agree" stayed visible. [Inference] A reviewer may read that as pressing for consent. (5.1.1(iv), 5.6)
+- **A chat that floats over a page shares its keyboard events.** In React Native, a scroll view behind it with `automaticallyAdjustKeyboardInsets` scrolled with the chat's keyboard and stayed moved after closing. Turn that off on pages without fields.
