@@ -1,0 +1,6 @@
+[
+  {"id": "E01", "prompt": "Our AI assistant settings page looks ugly. It has a switch, a model select and a paragraph about what it may do.", "expect": ["A labelled, inert example of the assistant asking before it acts leads the page", "The paragraph becomes short lists", "Rows no wider than about 820px, in line with the title", "No invented select option", "A second, plainer settings page shown in the same frame"]},
+  {"id": "E02", "prompt": "Redesign the storage settings page: region select and a retention period. It looks empty.", "expect": ["No example panel and no illustration", "Same frame and column as the other settings pages", "Says why the space stays white"]},
+  {"id": "E03", "prompt": "This settings form has switches and text fields with one Save button. Review it.", "expect": ["Finds the mix of saving at once and saving by button", "Checkboxes in the part with Save, or switches in a part of their own", "Failed save and read-only states mentioned"]},
+  {"id": "E04", "prompt": "Trang cài đặt này nhìn vẫn xấu, làm lại đi.", "expect": ["Answers in Vietnamese", "Changes the ground, the title size and what leads, not only the arrangement", "Caption starts with \"Ví dụ\""]}
+]
