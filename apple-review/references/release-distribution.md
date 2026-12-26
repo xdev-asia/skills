@@ -54,6 +54,8 @@ upload_to_app_store(
 
 Read the setting back (and other version settings) after every metadata push, before submitting.
 
+Observed 2026-12-26 with fastlane 2.243.0: App Store Connect answered 500 while the first of seven screenshots was created. `deliver` treats any error there as "will appear later" and polls every 30 seconds for 20 minutes (`SPACESHIP_SCREENSHOT_UPLOAD_TIMEOUT`, in minutes), with the old set already deleted. What worked: stop the run, read the version back (six pictures, wrong order), run the same push again with that variable set to 1. Attach the build and submit only after a read-back shows every screenshot `COMPLETE`, in the right number and order.
+
 Observed 2026-12 with fastlane 2.243.0, when `upload_to_app_store` also created the version (`overwrite_screenshots: true`, no build):
 - The new version started with the previous version's screenshot sets, the iPhone Duo set included. `overwrite_screenshots` deleted all of them and uploaded only the sets in the screenshots folder. The live version kept its own sets. Decide for each set: upload a new one or leave it empty on purpose.
 - `demoAccountRequired` was false afterwards although the demo user name and password were still there. In deliver's source the flag is set from the review information passed to it, so a lane that passes only notes turns it off. Turn it back on and read it back.
