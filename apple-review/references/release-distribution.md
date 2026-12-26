@@ -69,6 +69,15 @@ Observed 2026-12-26, one app: a PDF was added to the App Review Information of a
 - Write the letter for the build that Apple holds, not for a newer one on TestFlight. Check it against the commit of that build and against the notes sent with it.
 - [Unverified] whether a reviewer who has already started sees the new file. Apple does not say.
 
+### Replacing the build together with its letter
+
+Observed 2026-12-26, one app, through the API alone, about 90 seconds from withdrawal to `WAITING_FOR_REVIEW` (App Review's answer is not known yet):
+
+- Prepare and check everything first (build `VALID`, texts, letter, every number and name in them against the live server). Withdraw last. The place in the queue is lost.
+- If only the review notes and What's New change, update those two fields. A full metadata push can reset the demo account flag, the phased release, the attachments and the screenshots.
+- The old letter stays attached after a withdrawal. Delete it, upload the new one, wait for `COMPLETE` with the checksum of your file, and let the submit step stop on any other attachment.
+- If an earlier letter or note said the app has no AI and the new build has some, say first that this is no longer true. Then name where the AI is, what is sent, the consent, how to report an answer and how to withdraw. (2.3.1(a), 5.1.2(i), 1.2)
+
 ## Swapping the build or merging versions while Waiting for Review
 
 Observed 2026-12 with no new In-App Purchase in the version: cancel the submission with `PATCH reviewSubmissions/<id>` `canceled:true`; the version becomes DEVELOPER_REJECTED. Rename it with `versionString` if needed, attach the new build, then create a new `reviewSubmission` and `reviewSubmissionItem` and submit, all by API. The queue position resets, so do this only when the change is worth the wait. First-time In-App Purchases may still need the web flow (see the rejection playbook).

@@ -1,4 +1,6 @@
 # Changelog
+## 1.8.5 — 2026-12-26
+One lesson from one app, in release and distribution: replacing the build and its letter while the version waits for review, and what to say when a build brings back something an earlier letter said was absent. App Review's answer is not known yet. The Guidelines were not re-read and no evaluation was run for this change.
 ## 1.8.4 — 2026-12-26
 Two additions to the section on a web chat page in an app, from the same app, seen on simulators only: pin both consent answers under the text, and what the keyboard of a floating chat does to the page behind it. Not reviewed by Apple; the Guidelines were not re-read and no evaluation was run for this change.
 ## 1.8.3 — 2026-12-26
