@@ -62,6 +62,13 @@ Observed 2026-12 with fastlane 2.243.0, when `upload_to_app_store` also created 
 - The new version had no review attachment, no selected build and no Phased Release. Set them before submitting.
 - To correct one field later, update that field through the App Store Connect API instead of running the whole push again.
 
+## Adding a letter or other attachment while Waiting for Review
+
+Observed 2026-12-26, one app: a PDF was added to the App Review Information of a version in `WAITING_FOR_REVIEW` through the App Store Connect API (`appStoreReviewAttachments`). The version state, the build and the submission stayed the same, so no withdrawal was needed.
+- Read it back twice. Right after the upload the state was `UPLOAD_COMPLETE` with an empty checksum; about a minute later it was `COMPLETE` with the MD5 of the file.
+- Write the letter for the build that Apple holds, not for a newer one on TestFlight. Check it against the commit of that build and against the notes sent with it.
+- [Unverified] whether a reviewer who has already started sees the new file. Apple does not say.
+
 ## Swapping the build or merging versions while Waiting for Review
 
 Observed 2026-12 with no new In-App Purchase in the version: cancel the submission with `PATCH reviewSubmissions/<id>` `canceled:true`; the version becomes DEVELOPER_REJECTED. Rename it with `versionString` if needed, attach the new build, then create a new `reviewSubmission` and `reviewSubmissionItem` and submit, all by API. The queue position resets, so do this only when the change is worth the wait. First-time In-App Purchases may still need the web flow (see the rejection playbook).
