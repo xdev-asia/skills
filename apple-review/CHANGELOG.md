@@ -1,4 +1,6 @@
 # Changelog
+## 1.8.6 — 2026-12-28
+One lesson from one app, in the risk matrix: an opt-in sheet for analytics at first launch was taken for a tracking prompt (5.1.2(i)) in an app that does not track. What to remove, what to change with it, and why the public policy page has to be read in a browser. The cause is an inference; App Review's answer to the fix is not known yet. The Guidelines were not re-read and no evaluation was run for this change.
 ## 1.8.5 — 2026-12-26
 One lesson from one app, in release and distribution: replacing the build and its letter while the version waits for review, and what to say when a build brings back something an earlier letter said was absent. App Review's answer is not known yet. The Guidelines were not re-read and no evaluation was run for this change.
 ## 1.8.4 — 2026-12-26
