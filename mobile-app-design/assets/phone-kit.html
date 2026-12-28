@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Phone kit: one screen, two systems</title>
+<style>
+/* Phone kit. Copy the CSS and the parts you need; replace the content and --tint.
+   Heights marked "own" are this kit's drawing values, not published by Apple. See references/platforms.md. */
+*{box-sizing:border-box;margin:0}
+body{background:#8b8b93;font:400 15px/1.4 system-ui,sans-serif;padding:24px;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;color:#111}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.on>svg.fill{fill:currentColor}
+
+/* ---------- the phone: real sizes, so what does not fit here does not fit ---------- */
+.phone{position:relative;overflow:hidden;container-type:inline-size;background:var(--page);color:var(--ink);isolation:isolate;-webkit-font-smoothing:antialiased}
+.ios{width:393px;height:852px;border-radius:54px;--top:59px;--bottom:34px;--side:16px;font:400 1em/1.294 -apple-system,"SF Pro Text",Inter,Roboto,"Noto Sans",sans-serif;font-size:calc(17px*var(--text,1))}
+.and{width:412px;height:892px;border-radius:40px;--top:40px;--bottom:24px;--side:16px;font:400 1em/1.6 Roboto,"Noto Sans",sans-serif;font-size:calc(16px*var(--text,1))}
+.scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}
+.ios .scroll{padding:calc(var(--top) + 52px) 0 calc(var(--bottom) + 84px)}
+.and .scroll{padding:calc(var(--top) + 64px) 0 calc(var(--bottom) + 64px + 88px)}
+.status{position:absolute;z-index:9;inset:0 0 auto;height:var(--top);display:flex;justify-content:space-between;align-items:center;padding:0 32px;font-size:15px;font-weight:600;pointer-events:none}
+.and .status{padding:0 20px;font-size:14px;font-weight:500}
+.ios .status::before{content:"";position:absolute;left:50%;top:11px;width:124px;height:36px;border-radius:18px;background:#000;transform:translateX(-50%)}
+.home{position:absolute;z-index:9;left:50%;bottom:8px;width:140px;height:5px;border-radius:3px;background:var(--ink);transform:translateX(-50%);pointer-events:none}
+.and .home{width:108px;height:4px;bottom:10px}
+
+/* ---------- colour roles: light-dark(light, dark). Follows the system; class "light" or "dark" forces one ---------- */
+.phone{color-scheme:light dark} .phone.light{color-scheme:light} .phone.dark{color-scheme:dark}
+.ios{--menu:light-dark(#fffffff0,#2c2c2ef0);--tint:light-dark(#0a6b52,#46d3a7);--on-tint:light-dark(#fff,#00261b);--page:light-dark(#f2f2f7,#000);--group:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);--muted:light-dark(#66666c,#a1a1a8);--line:light-dark(#3c3c4329,#54545899);--fill:light-dark(#7878801f,#7878805c);--press:light-dark(#d1d1d6,#3a3a3c);--glass:light-dark(#ffffffa8,#2c2c2ea8);--glass-line:light-dark(#ffffffd9,#ffffff2e);--glass-shade:light-dark(#00000024,#00000080);--bad:light-dark(#c5221f,#ff6961)}
+.and{--fieldbg:light-dark(#e0e7e1,#303633);--tint:light-dark(#0a6b52,#83d6b7);--on-tint:light-dark(#fff,#00382a);--page:light-dark(#f6fbf6,#0f1512);--group:light-dark(#ebf1ec,#1b211e);--bar:light-dark(#ebf1ec,#1b211e);--ink:light-dark(#171d1a,#dee4df);--muted:light-dark(#404944,#bfc9c2);--line:light-dark(#bfc9c2,#404944);--fill:light-dark(#cde8dc,#334b41);--on-fill:light-dark(#0b3b2d,#cde8dc);--press:light-dark(#171d1a1a,#dee4df1f);--accent-box:light-dark(#9ff3d2,#00513e);--on-accent-box:light-dark(#002117,#9ff3d2);--inverse:light-dark(#2c322e,#dee4df);--on-inverse:light-dark(#edf2ed,#2c322e);--inverse-tint:light-dark(#83d6b7,#0a6b52);--bad:light-dark(#ba1a1a,#ffb4ab)}
+
+/* ---------- type: the systems' own names ---------- */
+.ios .large-title{font-size:calc(34px*(1 + (var(--text,1) - 1)*.55));line-height:1.206;font-weight:700;letter-spacing:.01em}
+.ios .title2{font-size:1.294em;line-height:1.273;font-weight:700}
+.ios .headline{font-weight:600}
+.ios .subhead{font-size:.882em;line-height:1.333}
+.ios .footnote{font-size:.765em;line-height:1.385}
+.and .display{font-size:calc(36px*(1 + (var(--text,1) - 1)*.5));line-height:1.28}
+.and .title-l{font-size:1.375em;line-height:1.36}
+.and .title-m{font-weight:500;line-height:1.6}
+.and .body-m{font-size:.875em;line-height:1.53}
+.and .label{font-size:.75em;line-height:1.42;font-weight:500}
+.muted{color:var(--muted)} .num{font-variant-numeric:tabular-nums} .grow{flex:1;min-width:0}
+
+/* ---------- iPhone: controls float on glass, content runs underneath ---------- */
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 0 0 0 .5px var(--glass-line),0 6px 24px var(--glass-shade)}
+/* a picture that bleeds to the edge: class "bleed" on the phone takes the haze away */
+.phone.bleed .fade{display:none}
+.ios .fade{position:absolute;z-index:4;left:0;right:0;pointer-events:none}
+.ios .fade.t{top:0;height:calc(var(--top) + 44px);background:linear-gradient(var(--page) 45%,transparent)}
+.ios .fade.b{bottom:0;height:96px;background:linear-gradient(transparent,var(--page) 85%)}
+.ios .topbar{position:absolute;z-index:5;top:var(--top);left:var(--side);right:var(--side);display:flex;gap:10px;align-items:center;height:44px}
+.ios .round{width:44px;height:44px;border-radius:22px;display:grid;place-items:center}
+.ios .round.main{background:var(--tint);color:var(--on-tint)}
+.ios .tabbar{position:absolute;z-index:5;left:21px;right:21px;bottom:21px;display:flex;gap:10px}          /* own */
+.ios .tabs{flex:1;display:flex;height:62px;border-radius:31px;padding:4px}                               /* own */
+.ios .tab{flex:1;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;line-height:13px;font-weight:500}
+.ios .tab.on{background:var(--fill);color:var(--tint);font-weight:600}
+.ios .tabbar .round{width:62px;height:62px;border-radius:31px}
+.ios .group{margin:0 var(--side);background:var(--group);border-radius:26px;overflow:hidden}              /* own radius */
+.ios .group-title{margin:26px calc(var(--side) + 16px) 8px;font-size:1em;line-height:1.294;font-weight:600}
+.ios .row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 16px;position:relative}
+.ios .row+.row::before{content:"";position:absolute;left:var(--inset,16px);right:0;top:0;height:.5px;background:var(--line)}
+.ios .row:active{background:var(--press)}
+.ios .chev{color:var(--muted);width:14px;height:14px;opacity:.7}
+.ios .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:25px;font-weight:600;background:var(--tint);color:var(--on-tint)}
+.ios .btn.quiet{background:var(--fill);color:var(--tint)}
+.ios .sheet{position:absolute;z-index:8;left:8px;right:8px;bottom:8px;background:var(--group);border-radius:38px 38px 46px 46px;padding:8px 0 28px;box-shadow:0 -10px 60px #0000004d}
+.ios .grab{width:36px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 8px}
+.ios .sheet header{display:flex;align-items:center;padding:0 16px 12px}
+.ios .sheet header b{flex:1;text-align:center;font-weight:600}
+.ios .sheet .round{background:var(--fill)} .ios .sheet .round.main{background:var(--tint)}
+
+/* ---------- Android: solid tonal surfaces, full width ---------- */
+.and .topbar{position:absolute;z-index:5;top:0;left:0;right:0;height:calc(var(--top) + 64px);padding:var(--top) 4px 0 16px;display:flex;align-items:center;background:var(--page)}
+.and .round{width:48px;height:48px;border-radius:24px;display:grid;place-items:center}
+.and .navbar{position:absolute;z-index:5;left:0;right:0;bottom:0;height:calc(64px + var(--bottom));padding-bottom:var(--bottom);background:var(--bar);display:flex}
+.and .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;line-height:16px;font-weight:500;color:var(--muted)}
+.and .tab i{display:grid;place-items:center;width:56px;height:32px;border-radius:16px}
+.and .tab.on{color:var(--ink);font-weight:700} .and .tab.on i{background:var(--fill);color:var(--on-fill)}
+.and .fab{position:absolute;z-index:5;right:16px;bottom:calc(var(--bottom) + 64px + 16px);height:56px;padding:0 20px 0 16px;border-radius:16px;display:flex;align-items:center;gap:12px;font-weight:500;background:var(--accent-box);color:var(--on-accent-box);box-shadow:0 3px 8px #0000004d}
+.and .group{margin:0 var(--side);display:grid;gap:2px}
+.and .group-title{margin:24px var(--side) 8px;font-size:.875em;font-weight:500;color:var(--tint)}
+.and .row{display:flex;align-items:center;gap:16px;width:100%;min-height:72px;padding:10px 16px;background:var(--group);border-radius:4px}
+.and .group>.row:first-child{border-top-left-radius:16px;border-top-right-radius:16px} .and .group>.row:last-child{border-bottom-left-radius:16px;border-bottom-right-radius:16px}
+.and .row:active{background:linear-gradient(var(--press),var(--press)),var(--group)}
+.and .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 24px;border-radius:28px;font-weight:500;background:var(--tint);color:var(--on-tint)}
+.and .btn.quiet{background:var(--fill);color:var(--on-fill)}
+.and .scrim{position:absolute;inset:0;z-index:7;background:#00000052}
+.and .sheet{position:absolute;z-index:8;left:0;right:0;bottom:0;max-height:50%;background:var(--group);border-radius:28px 28px 0 0;padding:16px 0 calc(var(--bottom) + 16px)}
+.and .sheet .group{gap:0} .and .sheet .row{border-radius:0;background:none;min-height:56px}
+.and .grab{width:32px;height:4px;border-radius:2px;background:var(--muted);opacity:.5;margin:0 auto 16px}
+.and .snackbar{font-size:.875em;position:absolute;z-index:6;left:16px;right:16px;bottom:calc(var(--bottom) + 64px + 88px);min-height:48px;border-radius:4px;padding:0 8px 0 16px;display:flex;align-items:center;background:var(--inverse);color:var(--on-inverse)}
+.and .snackbar button{min-height:48px;padding:0 12px;font-weight:500;color:var(--inverse-tint)}
+
+/* ---------- form: iPhone = rows in white groups; Android = filled fields. Label above, never only a placeholder ---------- */
+.field{display:block;width:100%} .field input{font:inherit;color:inherit;width:100%;border:0;outline:0;background:none;padding:0}
+.ios .field{background:var(--group);border-radius:26px;margin:0 var(--side);width:auto;padding:0 16px;min-height:52px;display:flex;align-items:center}
+.ios .field:focus-within{box-shadow:0 0 0 2px var(--tint)}
+.ios .note{margin:8px calc(var(--side) + 16px) 0}
+.and .field{margin:0 var(--side);width:auto;background:var(--fieldbg);border-radius:4px 4px 0 0;border-bottom:1px solid var(--muted);padding:8px 16px;min-height:56px}
+.and .field:focus-within{border-bottom:2px solid var(--tint)} .and .field span{display:block;font-size:.75em;line-height:1.42;color:var(--muted)} .and .field:focus-within span{color:var(--tint)}
+.and .note{margin:4px calc(var(--side) + 16px) 0} .err{color:var(--bad)}
+.value{background:var(--fill);border-radius:10px;padding:6px 12px;font-variant-numeric:tabular-nums} .and .value{color:var(--on-fill)}
+.switch{flex:none;position:relative;border-radius:99px} .switch::before{content:"";position:absolute;inset:-9px 0} .switch i{position:absolute;border-radius:99px;display:block}
+.ios .switch{width:64px;height:28px;background:var(--fill)} .ios .switch i{width:39px;height:24px;top:2px;left:2px;background:#fff;box-shadow:0 1px 4px #0003} .ios .switch[aria-checked=true]{background:var(--tint)} .ios .switch[aria-checked=true] i{left:23px}
+.and .switch{width:52px;height:32px;background:var(--fieldbg);box-shadow:inset 0 0 0 2px var(--muted)} .and .switch i{width:16px;height:16px;top:8px;left:8px;background:var(--muted)} .and .switch[aria-checked=true]{background:var(--tint);box-shadow:none} .and .switch[aria-checked=true] i{width:24px;height:24px;top:4px;left:24px;background:var(--on-tint)}
+.ios .sheet.full{top:calc(var(--top) + 6px);bottom:0;left:0;right:0;border-radius:38px 38px 0 0;--page:light-dark(#f2f2f7,#1c1c1e);--group:light-dark(#fff,#2c2c2e);background:var(--page);display:flex;flex-direction:column;padding-bottom:0} .ios .sheet.full .form{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:calc(var(--bottom) + 24px)}
+.ios .menu{position:absolute;z-index:9;width:250px;border-radius:28px;padding:8px 0;background:var(--menu);backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 0 0 .5px var(--glass-line),0 12px 48px #00000040} .ios .menu .row{min-height:44px} .ios .menu .row::before{display:none} .ios .menu hr{border:0;border-top:.5px solid var(--line);margin:6px 16px}
+.and .dialog{position:absolute;z-index:8;left:40px;right:40px;top:50%;transform:translateY(-50%);background:var(--group);border-radius:28px;padding:24px} .and .dialog p{margin:12px 0 20px} .and .dialog .do{display:flex;justify-content:flex-end;gap:8px} .and .dialog button{min-height:48px;padding:0 12px;font-size:.875em;font-weight:500;color:var(--tint)}
+.and .savebar{position:absolute;z-index:5;left:0;right:0;bottom:0;padding:8px var(--side) calc(var(--bottom) + 8px);background:var(--page)}
+
+/* ---------- large text (from about 135%): rows stack, bars keep their size, content takes the room ---------- */
+.big .row{flex-wrap:wrap} .big .row .grow{flex:1 1 60%} .big .row>.num{flex-basis:100%;text-align:left;padding-left:var(--under,0)}
+.big.ios .row{--under:48px} .big.and .row{--under:52px}
+.big.and .topbar .title-l{font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big.and .fab{padding:0;width:56px;justify-content:center} .big.and .fab span{position:absolute;clip-path:inset(50%)}
+
+/* ---------- this example's content: a market list ---------- */
+.lead{padding:0 var(--side) 4px} .ios .lead{padding:0 calc(var(--side) + 4px)}
+.sum{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.05;font-size:min(calc(56px*(1 + (var(--text,1) - 1)*.35)),14cqi);white-space:nowrap}
+.and .sum{font-weight:500}
+.dot{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--fill)}
+.up{color:var(--bad)}
+.act{display:grid;gap:8px;padding:16px var(--side) 0}
+</style>
+</head>
+<body>
+<!-- Each phone is written out in full on purpose: the two systems share words and order, not parts. -->
+<template id="icons">
+  <svg data-i="list" viewBox="0 0 24 24"><path d="M4 7h2M4 12h2M4 17h2M10 7h10M10 12h10M10 17h10"/></svg>
+  <svg data-i="price" viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9M15 6h5v5"/></svg>
+  <svg data-i="shop" viewBox="0 0 24 24"><path d="M4 10l1.5-5h13L20 10M4 10a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0M6 13v7h12v-7"/></svg>
+  <svg data-i="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+  <svg data-i="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  <svg data-i="more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg>
+  <svg data-i="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  <svg data-i="ok" viewBox="0 0 24 24"><path d="M5 13l5 5 9-11"/></svg>
+  <svg data-i="share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5L12 4l4 3.5M7 11H5.5v9h13v-9H17"/></svg>
+  <svg data-i="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+</template>
+<script>
+const I=n=>document.querySelector('#icons').content.querySelector(`[data-i="${n}"]`).outerHTML;
+const goods=[['🥬','Rau muống','10 bó','65.000 đ',''],['🐟','Cá nục','4 kg','260.000 đ','Tăng 8.000 đ mỗi kg'],['🥩','Thịt ba chỉ','5 kg','675.000 đ',''],['🌶️','Ớt chỉ thiên','0,5 kg','42.000 đ',''],['🍅','Cà chua','6 kg','108.000 đ','']];
+const rowsI=goods.map(g=>`<button class="row" style="--inset:64px"><span class="dot" aria-hidden="true">${g[0]}</span><span class="grow">${g[1]}<br><span class="subhead ${g[4]?'up':'muted'}">${g[2]}${g[4]?', '+g[4].toLowerCase():''}</span></span><span class="num">${g[3]}</span></button>`).join('');
+const rowsA=goods.map(g=>`<button class="row"><span class="dot" aria-hidden="true">${g[0]}</span><span class="grow">${g[1]}<br><span class="body-m ${g[4]?'up':'muted'}">${g[2]}${g[4]?', '+g[4].toLowerCase():''}</span></span><span class="num body-m">${g[3]}</span></button>`).join('');
+
+const ios=(cls,extra='')=>`<section class="phone ios ${cls}" aria-label="iPhone">
+  <div class="status"><span>17:12</span><span>78%</span></div>
+  <div class="scroll">
+    <div class="lead"><h1 class="large-title">Chợ sáng mai</h1>
+      <p class="sum" style="margin-top:14px">1.150.000&nbsp;đ</p>
+      <p class="muted" style="margin-top:6px">5 món, giá chợ Bình Điền lúc 17:00</p></div>
+    <div class="group" style="margin-top:20px">${rowsI}</div>
+  </div>
+  <div class="fade t"></div><div class="fade b"></div>
+  <div class="topbar"><span class="grow"></span><button class="round glass" aria-label="Gửi danh sách">${I('share')}</button><button class="round main" aria-label="Thêm món">${I('plus')}</button></div>
+  <nav class="tabbar" aria-label="Chính"><div class="tabs glass"><button class="tab on" aria-current="page">${I('list')}Đi chợ</button><button class="tab">${I('price')}Giá</button><button class="tab">${I('shop')}Chợ</button></div><button class="round glass" aria-label="Tìm">${I('search')}</button></nav>
+  ${extra}<div class="home"></div></section>`;
+const and=(cls,extra='')=>`<section class="phone and ${cls}" aria-label="Android">
+  <div class="status"><span>17:12</span><span>78%</span></div>
+  <div class="topbar"><h1 class="title-l grow">Chợ sáng mai</h1><button class="round" aria-label="Tìm">${I('search')}</button><button class="round" aria-label="Gửi danh sách">${I('share')}</button></div>
+  <div class="scroll"><div class="lead"><p class="sum">1.150.000&nbsp;đ</p><p class="muted body-m" style="margin-top:6px">5 món, giá chợ Bình Điền lúc 17:00</p></div>
+    <div class="group" style="margin-top:20px">${rowsA}</div></div>
+  <button class="fab">${I('plus')}<span>Thêm món</span></button>
+  <nav class="navbar" aria-label="Chính"><button class="tab on" aria-current="page"><i>${I('list')}</i>Đi chợ</button><button class="tab"><i>${I('price')}</i>Giá</button><button class="tab"><i>${I('shop')}</i>Chợ</button></nav>
+  ${extra}<div class="home"></div></section>`;
+const sheetI=`<div class="sheet" role="dialog" aria-label="Cá nục"><div class="grab"></div><header><button class="round" aria-label="Đóng">${I('x')}</button><b>Cá nục</b><button class="round main" aria-label="Xong">${I('ok')}</button></header>
+  <div class="lead"><p class="sum" style="font-size:44px">65.000&nbsp;đ</p><p class="muted">mỗi kg, hôm qua 57.000&nbsp;đ</p></div>
+  <div class="group" style="margin-top:12px;background:none"><button class="row">Số lượng<span class="grow"></span><span class="num muted">4 kg</span></button><button class="row">Đổi sang chợ khác<span class="grow"></span><span class="muted">Hóc Môn</span></button></div></div>`;
+const sheetA=`<div class="scrim"></div><div class="sheet" role="dialog" aria-label="Cá nục"><div class="grab"></div><div class="lead" style="padding-bottom:8px"><p class="title-l">Cá nục, 4 kg</p><p class="muted body-m">65.000&nbsp;đ mỗi kg, hôm qua 57.000&nbsp;đ</p></div>
+  <div class="group"><button class="row">Đổi số lượng</button><button class="row">Xem giá ở chợ Hóc Môn</button><button class="row up">Bỏ khỏi danh sách</button></div></div>`;
+const snack=`<div class="snackbar" role="status"><span class="grow">Đã bỏ cá nục</span><button>Hoàn tác</button></div>`;
+const openForm=`<h2 class="group-title" style="margin-top:12px">Tên món</h2><label class="field"><input aria-label="Tên món" value="Cá nục" autocomplete="off"></label><p class="note footnote muted">Ghi như trên bảng giá của chợ.</p>
+  <h2 class="group-title">Mua bao nhiêu</h2><div class="group"><button class="row"><span class="grow">Số lượng</span><span class="value">4 kg</span></button><button class="row"><span class="grow">Lấy hàng lúc</span><span class="value">4:30</span></button></div>
+  <h2 class="group-title">Nhắc tôi</h2><div class="group"><div class="row"><span class="grow">Khi giá tăng quá 10%</span><button class="switch" role="switch" aria-checked="true" aria-label="Nhắc khi giá tăng quá 10%"><i></i></button></div></div>`;
+const formI=`<div class="sheet full" role="dialog" aria-label="Thêm món"><div class="grab"></div><header><button class="round" aria-label="Đóng">${I('x')}</button><b>Thêm món</b><button class="round main" aria-label="Lưu">${I('ok')}</button></header><div class="form">${openForm}</div></div>`;
+const menuI=`<div class="menu" role="menu" style="top:calc(var(--top) + 52px);right:var(--side)"><button class="row" role="menuitem">Gửi danh sách</button><button class="row" role="menuitem">Chép sang ngày mai</button><hr><button class="row up" role="menuitem">Xoá danh sách</button></div>`;
+const formA=`<section class="phone and" aria-label="Android, form"><div class="status"><span>17:12</span><span>78%</span></div><div class="topbar" style="padding-left:4px"><button class="round" aria-label="Đóng">${I('x')}</button><h1 class="title-l grow" style="margin-left:4px">Thêm món</h1></div>
+  <div class="scroll"><label class="field"><span>Tên món</span><input value="Cá nục" autocomplete="off"></label><p class="note body-m muted">Ghi như trên bảng giá của chợ.</p>
+  <h2 class="group-title">Mua bao nhiêu</h2><div class="group"><button class="row" style="min-height:56px"><span class="grow">Số lượng</span><span class="value">4 kg</span></button><button class="row" style="min-height:56px"><span class="grow">Lấy hàng lúc</span><span class="value">4:30</span></button></div>
+  <h2 class="group-title">Nhắc tôi</h2><div class="group"><div class="row" style="min-height:56px"><span class="grow">Khi giá tăng quá 10%</span><button class="switch" role="switch" aria-checked="true" aria-label="Nhắc khi giá tăng quá 10%"><i></i></button></div></div></div>
+  <div class="savebar"><button class="btn" style="width:100%">Lưu món</button></div><div class="home"></div></section>`;
+const dialogA=`<div class="scrim"></div><div class="dialog" role="alertdialog" aria-label="Bỏ món đang nhập?"><h2 class="title-l">Bỏ món đang nhập?</h2><p class="body-m muted">Tên món và số lượng vừa ghi sẽ mất.</p><div class="do"><button>Nhập tiếp</button><button>Bỏ món</button></div></div>`;
+const only=new URLSearchParams(location.search).get('only'),text=new URLSearchParams(location.search).get('text');
+document.body.insertAdjacentHTML('beforeend',[['ios',ios('')],['ios-sheet',ios('',sheetI)],['ios-form',ios('',formI)],['ios-menu',ios('',menuI)],['ios-dark',ios('dark')],['and',and('')],['and-sheet',and('',sheetA)],['and-form',formA],['and-dialog',and('',dialogA)],['and-dark',and('dark',snack)]].filter(x=>!only||only.split(',').includes(x[0])).map(x=>x[1]).join(''));
+if(text)document.querySelectorAll('.phone').forEach(p=>{p.style.setProperty('--text',text);p.classList.toggle('big',+text>=1.35)});
+</script>
+</body>
+</html>

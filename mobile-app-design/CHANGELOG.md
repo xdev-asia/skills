@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.0.0 — 2026-12-28
+
+- First version: six lines before drawing, the anatomy of a screen, the two systems side by side, old advice that is now wrong, touch and motion values, first run, permissions and paying with the rules they meet, sizes outside the app, evidence, sources, a kit with both phones, a check script and evals.
+- Written after watching the gap. Five tasks were done without it: a medicine reminder, a guitar app, an Expo screen in code, an icon with store pictures and widgets, and a paying screen with five tricks asked for. Ideas, wording and states were good and the tricks were refused with sources. What failed was mostly the shape of the screens: no bar at the top, outlined boxes, underlined actions, voids, and iPhone and Android nearly the same.
+- Three skills were planned (screens, icon and store, onboarding and paying). The last two tasks went well without help, so their facts became reference pages here and not skills of their own.
+- Two tasks with this skill, one run each: the medicine reminder again, and a badminton club not used while writing. Both had the right bars on each system, one lead, filled groups, dark and 200% text. Judged by the author: examples, not a measurement.
+- Corrected after those runs: the kit had no form, switch, menu, dialog or full sheet and did not follow the system's dark setting, and its haze lay over full-width pictures; the script raised false alarms on pages with an inner scroller and on bar titles, refused an address with a query and did not notice text that ignores the text setting; the text now says which action gets the colour when two compete, when a sheet has a handle, and what the lead says when a group is done in part.
+- Checked: the kit's screens in Chrome in light, dark and 200% text; the script against a page with planted faults; the store rules and the UK guidance on their own pages; 121 links, of which seven refuse command-line tools (of the US regulator's three, two were opened in a browser and the third is linked from its own page; the other four were not opened again).
+- Not done: a real phone, on-screen keyboard and screen readers, a test with users, the libraries, the other evals, makers' versions of Android.
