@@ -28,6 +28,18 @@ For each data field document source, purpose, destination, whether linked to ide
 
 Check privacy policy in app and store; App Privacy answers including SDKs; applicable PrivacyInfo.xcprivacy declarations; actual approved reasons for required-reason API calls; listed SDK manifests and signatures where required. Inspect the shipped bundle, not just repository files. ATT only when Apple's definition of tracking applies; verify no tracking before authorization and no fingerprinting. If account creation exists, provide in-app deletion initiation, handle subscriptions and any lawful retention transparently; exceptions for regulated apps need evidence. Test permission denial and deletion with synthetic account; never use real patient data in review notes.
 
+### A usage-data question that looks like a tracking prompt (5.1.2(i))
+
+Seen once, 2026-12-28, in an app without ads, without ATT and without tracking. The message said: "The app does not use App Tracking Transparency … Instead, the app displays a custom prompt that requests the user to allow tracking." The app's only question about data at first launch was its own opt-in sheet for Google Analytics for Firebase and Crashlytics, on the first screen. Three earlier versions with the same sheet had been approved. [Inference] The sheet, together with a public policy page that still described ad networks and tailored ads, read as a tracking request; the message named neither.
+
+For an app that does not track:
+- Ask nothing about usage data at launch. Either leave the analytics SDK out, or keep collection off behind one switch in Settings that says what is sent and to whom.
+- Prefer removing the SDK to switching it off. Google Analytics for Firebase brings ad-attribution code (SKAdNetwork registration) into an app that shows no ads.
+- Open the public policy page, at the exact address given in App Store Connect, in a browser before every submission. Search it for "advertising", "tracking" and "location". A page rendered by JavaScript looks empty to `curl`, so an empty search result there proves nothing.
+- When the SDK goes, change in the same update: in-app policy and terms, `PrivacyInfo.xcprivacy` (Coarse Location is often there only for analytics), review notes, UI tests that dismiss the sheet, and whatever waited for the answer (tips, push explanation). Change the App Privacy labels and the public page on release day, because the version on sale still has the SDK.
+- Check the shipped file, not the source: no `ASIdentifierManager`, `ATTrackingManager`, AdSupport or `GoogleAppMeasurement`.
+- If the app does track, none of this applies: use ATT.
+
 ## On-device AI explainer or chat feature (HIG Generative AI)
 
 The HIG Generative AI page has a change-log entry dated June 8, 2026: "Added guidance for letting people refine results and providing feedback during content generation". For any on-device explainer, summary or chat feature, verify in the UI (not only in source):
